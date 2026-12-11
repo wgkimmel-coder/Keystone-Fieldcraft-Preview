@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=a2ab4afbab1a6a8a4f52"><link rel="stylesheet" href="assets/leaflet.css?v=a2ab4afbab1a6a8a4f52"><script src="assets/leaflet.js?v=a2ab4afbab1a6a8a4f52"></script><script src="assets/proj4.js?v=a2ab4afbab1a6a8a4f52"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="ce4d1a6e5e73f71b3c19"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=ce4d1a6e5e73f71b3c19"><link rel="stylesheet" href="assets/leaflet.css?v=ce4d1a6e5e73f71b3c19"><script src="assets/leaflet.js?v=ce4d1a6e5e73f71b3c19"></script><script src="assets/proj4.js?v=ce4d1a6e5e73f71b3c19"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -46,9 +46,27 @@
 <dialog id="toolsDialog" aria-labelledby="toolsTitle">
  <form method="dialog"><button type="submit" aria-label="Close field tools">Back to map</button></form>
  <h2 id="toolsTitle">Field tools</h2>
- <section class="toolsSection" aria-label="Map and GPS tools"><h3>Map and GPS</h3><div id="mapTools"><button id="measureTool">Measure</button><button id="clearMeasure" hidden>Clear measure</button><button id="copyPoint" hidden>Copy point</button><button id="offlineOpen" hidden>Offline maps</button></div></section>
+ <section class="toolsSection" aria-label="Map and GPS tools"><h3>Map and GPS</h3><div id="mapTools"><button id="measureTool">Measure</button><button id="clearMeasure" hidden>Clear measure</button><button id="copyPoint" hidden>Copy point</button><button id="offlineOpen" hidden>Offline maps</button><button id="testRecordsOpen" hidden>Test records</button></div></section>
  <section id="mobileToolLinks" class="toolsSection" aria-label="Field resources" hidden><h3>Field resources</h3><button type="button" data-screen="mobileSavedScreen">Saved locations</button><button type="button" data-screen="mobileJournalScreen">Journal</button><button type="button" data-screen="fieldGuide">Field guide</button><button type="button" data-screen="mobileSettingsScreen">Settings</button></section>
  <section class="toolsSection toolsGuides" aria-label="Field guides"><h3>Field guides</h3><button type="button" data-guide="camp">Bushcraft</button><button type="button" data-guide="edibles">Wild Edibles</button><button type="button" data-guide="regulations">PA Regulations</button></section>
+</dialog>
+<dialog id="testRecords" aria-labelledby="testRecordsTitle">
+ <form method="dialog"><button>Back to map</button></form>
+ <h2 id="testRecordsTitle">Test records</h2>
+ <p>Synthetic fixtures in this browser. Synchronization uses a second local copy.</p>
+ <ul id="testRecordList"></ul>
+ <div class="testRecordActions">
+  <button type="button" data-record="properties">Add test property</button>
+  <button type="button" data-record="points">Add test waypoint</button>
+  <button type="button" data-record="logs">Add test journal entry</button>
+  <button type="button" id="testReplicaEdit">Edit test replica</button>
+  <button type="button" id="testRecordsSync">Sync test copies</button>
+  <button type="button" id="testBackup">Export test backup</button>
+  <button type="button" id="testResolve">Resolve with local copy</button>
+  <button type="button" id="testReplicaRollback">Roll back test replica</button>
+ </div>
+ <label id="testRestoreLabel">Restore synthetic backup locally <input id="testRestore" type="file" accept="application/json,.json"></label>
+ <p id="testRecordStatus" role="status"></p>
 </dialog>
 <dialog id="offlineMaps" aria-labelledby="offlineTitle">
  <form method="dialog"><button>Back to map</button></form>
@@ -56,11 +74,13 @@
  <p>Downloads a USGS topographic image around the map center. Live overlays and terrain analysis require a connection.</p>
  <p>Map center <output id="offlineCenter"></output></p>
  <label>Area width <select id="offlineRadius"><option value="1">2 km</option><option value="2">4 km</option><option value="4">8 km</option></select></label>
- <p>Allow up to 4 MiB per area plus about 7 MiB for the app and guides. Six areas maximum.</p>
+ <label>Map detail <select id="offlineQuality"><option value="standard">Standard</option><option value="detail">Higher detail</option></select></label>
+ <p id="offlineEstimate"></p>
  <button id="offlineDownload" type="button">Download area</button>
  <button id="offlineCancel" type="button" hidden>Cancel download</button>
  <button id="offlineOnlineMap" type="button" hidden>Return to online map</button>
  <p id="offlineStatus" role="status"></p>
+ <p id="offlineStorage"></p>
  <ul id="offlineList"></ul>
 </dialog>
 <dialog id="mobileScoutScreen" class="mobileScreen" aria-labelledby="mobileScoutTitle">
@@ -96,7 +116,7 @@
  <form method="dialog" class="screenReturn"><button>Back to map</button></form><h2 id="mobileSettingsTitle">GPS settings</h2>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=a2ab4afbab1a6a8a4f52"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+<script src="assets/geotiff.js?v=ce4d1a6e5e73f71b3c19"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
 <form method="dialog"><button type="submit" aria-label="Close field guide">Close</button></form>
 <h2 id="fieldGuideTitle">Field guide</h2>
 <label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Campcraft</option><option value="edibles">Wild edibles</option><option value="regulations">PA Regulations</option></select>
@@ -124,7 +144,7 @@
  <article id="guideRuleBody" aria-live="polite"></article>
 </section>
 </dialog>
-<script src="field-layout.js?v=a2ab4afbab1a6a8a4f52"></script><script src="field-offline.js?v=a2ab4afbab1a6a8a4f52"></script><script src="field-plants.js?v=a2ab4afbab1a6a8a4f52"></script><script src="field-guide.js?v=a2ab4afbab1a6a8a4f52"></script><script src="field-gps.js?v=a2ab4afbab1a6a8a4f52"></script><script src="scouting-geometry.js?v=a2ab4afbab1a6a8a4f52"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-layout.js?v=ce4d1a6e5e73f71b3c19"></script><script src="field-offline.js?v=ce4d1a6e5e73f71b3c19"></script><script src="field-records.js?v=ce4d1a6e5e73f71b3c19"></script><script src="field-plants.js?v=ce4d1a6e5e73f71b3c19"></script><script src="field-guide.js?v=ce4d1a6e5e73f71b3c19"></script><script src="field-gps.js?v=ce4d1a6e5e73f71b3c19"></script><script src="scouting-geometry.js?v=ce4d1a6e5e73f71b3c19"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const terrainContextCells=4;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
  if(![east,north,radius,spacing].every(Number.isFinite)||radius<=0||radius>1000||spacing<5||spacing>30)throw Error('Invalid grid bounds');
@@ -577,6 +597,7 @@ function updateGuide(state){
 const gps=keystoneFieldGps.initialize({map,L,onChange:updateGuide,onLookup:ll=>identifyWMU(ll,'GPS location')});
 document.getElementById('guideStop').onclick=stopGuide;
 keystoneOffline.initialize({map,L,gps,navigate:(name,point)=>startGuide(point,name)});
+keystoneTestRecords.initialize();
 const undoCorner=document.getElementById('undoCorner');
 function updateDraftBoundary(){
  huntOutline.setLatLngs(drawPoints);
