@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'keystone-field-preview-shell:' + scope.pathname + ':';
-const cacheName = cachePrefix + 'e395634beba1bafdd666';
-const version = 'e395634beba1bafdd666';
+const cacheName = cachePrefix + '0f5a3322e4e577655f12';
+const version = '0f5a3322e4e577655f12';
 const versioned = new Set(["field-offline.js", "field-records.js", "field-layout.js", "field-layout.css", "field-guide.js", "field-plants.js", "field-gps.js", "field-orientation.js", "vendor/leaflet-rotate.js", "scouting-geometry.js", "whitetail-scouting.js", "assets/leaflet.css", "assets/leaflet.js", "assets/proj4.js", "assets/geotiff.js",]);
 const marker='data-shell-version="'+version+'"';
 const shell = [
