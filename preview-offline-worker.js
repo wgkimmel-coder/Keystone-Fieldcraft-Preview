@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'keystone-field-preview-shell:' + scope.pathname + ':';
-const cacheName = cachePrefix + 'a5a9cb95e3ad1e46b5e0';
+const cacheName = cachePrefix + '27acf460d8a6a0ad3cc6';
 const shell = [
   'index.html', 'field-layout.css', 'field-layout.js', 'field-gps.js', 'field-guide.js',
   'field-offline.js', 'scouting-geometry.js', 'assets/leaflet.css', 'assets/leaflet.js',
