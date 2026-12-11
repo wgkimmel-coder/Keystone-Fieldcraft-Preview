@@ -1,12 +1,13 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'keystone-field-preview-shell:' + scope.pathname + ':';
-const cacheName = cachePrefix + '27acf460d8a6a0ad3cc6';
+const cacheName = cachePrefix + '4bbc7bc633471d963ead';
 const shell = [
   'index.html', 'field-layout.css', 'field-layout.js', 'field-gps.js', 'field-guide.js',
   'field-offline.js', 'scouting-geometry.js', 'assets/leaflet.css', 'assets/leaflet.js',
   'assets/proj4.js', 'assets/geotiff.js', 'assets/images/layers.png',
   'assets/images/layers-2x.png', 'assets/images/marker-icon.png',
   'assets/images/marker-icon-2x.png', 'assets/images/marker-shadow.png',
+  "field-guide-photos/allegheny-blackberry.jpg", "field-guide-photos/highbush-blueberry.jpg", "field-guide-photos/wild-strawberry.jpg",
 ].map(file => new URL(file, scope).href);
 
 self.addEventListener('install', event => {
