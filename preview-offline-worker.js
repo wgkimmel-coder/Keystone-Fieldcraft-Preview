@@ -1,11 +1,11 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'keystone-field-preview-shell:' + scope.pathname + ':';
-const cacheName = cachePrefix + 'ce4d1a6e5e73f71b3c19';
-const version = 'ce4d1a6e5e73f71b3c19';
-const versioned = new Set(["field-offline.js", "field-records.js", "field-layout.js", "field-layout.css", "field-guide.js", "field-plants.js", "field-gps.js", "scouting-geometry.js", "assets/leaflet.css", "assets/leaflet.js", "assets/proj4.js", "assets/geotiff.js",]);
+const cacheName = cachePrefix + 'b26f7cf300cb3180aa35';
+const version = 'b26f7cf300cb3180aa35';
+const versioned = new Set(["field-offline.js", "field-records.js", "field-layout.js", "field-layout.css", "field-guide.js", "field-plants.js", "field-gps.js", "field-orientation.js", "vendor/leaflet-rotate.js", "scouting-geometry.js", "assets/leaflet.css", "assets/leaflet.js", "assets/proj4.js", "assets/geotiff.js",]);
 const marker='data-shell-version="'+version+'"';
 const shell = [
-  'index.html', 'field-layout.css', 'field-layout.js', 'field-gps.js', 'field-guide.js', 'field-plants.js',
+  'index.html', 'field-layout.css', 'field-layout.js', 'field-gps.js', 'field-orientation.js', 'vendor/leaflet-rotate.js', 'field-guide.js', 'field-plants.js',
   'field-offline.js', 'field-records.js', 'scouting-geometry.js', 'assets/leaflet.css', 'assets/leaflet.js',
   'assets/proj4.js', 'assets/geotiff.js', 'assets/images/layers.png',
   'assets/images/layers-2x.png', 'assets/images/marker-icon.png',
