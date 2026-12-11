@@ -1,15 +1,15 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'keystone-field-preview-shell:' + scope.pathname + ':';
-const cacheName = cachePrefix + '31ca2ca9a3980cc3c714';
-const version = '31ca2ca9a3980cc3c714';
-const versioned = new Set(["field-offline.js", "field-layout.js", "field-layout.css", "field-guide.js", "field-gps.js", "scouting-geometry.js", "assets/leaflet.css", "assets/leaflet.js", "assets/proj4.js", "assets/geotiff.js",]);
+const cacheName = cachePrefix + 'ef97c0521eda5894208d';
+const version = 'ef97c0521eda5894208d';
+const versioned = new Set(["field-offline.js", "field-layout.js", "field-layout.css", "field-guide.js", "field-plants.js", "field-gps.js", "scouting-geometry.js", "assets/leaflet.css", "assets/leaflet.js", "assets/proj4.js", "assets/geotiff.js",]);
 const shell = [
-  'index.html', 'field-layout.css', 'field-layout.js', 'field-gps.js', 'field-guide.js',
+  'index.html', 'field-layout.css', 'field-layout.js', 'field-gps.js', 'field-guide.js', 'field-plants.js',
   'field-offline.js', 'scouting-geometry.js', 'assets/leaflet.css', 'assets/leaflet.js',
   'assets/proj4.js', 'assets/geotiff.js', 'assets/images/layers.png',
   'assets/images/layers-2x.png', 'assets/images/marker-icon.png',
   'assets/images/marker-icon-2x.png', 'assets/images/marker-shadow.png',
-  "field-guide-photos/allegheny-blackberry.jpg", "field-guide-photos/highbush-blueberry.jpg", "field-guide-photos/wild-strawberry.jpg",
+  "field-guide-photos/acer-saccharum.jpg", "field-guide-photos/allegheny-blackberry.jpg", "field-guide-photos/amelanchier-arborea.jpg", "field-guide-photos/amelanchier-canadensis.jpg", "field-guide-photos/amelanchier-laevis.jpg", "field-guide-photos/asimina-triloba.jpg", "field-guide-photos/carya-laciniosa.jpg", "field-guide-photos/carya-ovata.jpg", "field-guide-photos/carya-tomentosa.jpg", "field-guide-photos/corylus-americana.jpg", "field-guide-photos/corylus-cornuta.jpg", "field-guide-photos/diospyros-virginiana.jpg", "field-guide-photos/gaylussacia-baccata.jpg", "field-guide-photos/helianthus-tuberosus.jpg", "field-guide-photos/highbush-blueberry.jpg", "field-guide-photos/juglans-nigra.jpg", "field-guide-photos/malva-neglecta.jpg", "field-guide-photos/morus-rubra.jpg", "field-guide-photos/plantago-major.jpg", "field-guide-photos/portulaca-oleracea.jpg", "field-guide-photos/rubus-idaeus.jpg", "field-guide-photos/rubus-occidentalis.jpg", "field-guide-photos/stellaria-media.jpg", "field-guide-photos/taraxacum-officinale.jpg", "field-guide-photos/urtica-dioica.jpg", "field-guide-photos/vaccinium-angustifolium.jpg", "field-guide-photos/vaccinium-macrocarpon.jpg", "field-guide-photos/vaccinium-pallidum.jpg", "field-guide-photos/vitis-riparia.jpg", "field-guide-photos/wild-strawberry.jpg",
 ].map(file => new URL(file+(versioned.has(file)?'?v='+version:''),scope).href);
 
 self.addEventListener('install', event => {
