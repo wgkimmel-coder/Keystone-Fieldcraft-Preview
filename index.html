@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="fef4f13f54a9d8f8edc6"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=fef4f13f54a9d8f8edc6"><link rel="stylesheet" href="assets/leaflet.css?v=fef4f13f54a9d8f8edc6"><script src="assets/leaflet.js?v=fef4f13f54a9d8f8edc6"></script><script src="vendor/leaflet-rotate.js?v=fef4f13f54a9d8f8edc6"></script><script src="assets/proj4.js?v=fef4f13f54a9d8f8edc6"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="46a34c3ba7e19c06a194"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=46a34c3ba7e19c06a194"><link rel="stylesheet" href="assets/leaflet.css?v=46a34c3ba7e19c06a194"><script src="assets/leaflet.js?v=46a34c3ba7e19c06a194"></script><script src="vendor/leaflet-rotate.js?v=46a34c3ba7e19c06a194"></script><script src="assets/proj4.js?v=46a34c3ba7e19c06a194"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -119,6 +119,13 @@
   <button type="button" id="testObservationSave">Save synthetic observation</button>
   <ul id="testObservations"></ul>
  </details>
+ <details>
+  <summary>Synthetic settings</summary>
+  <label for="testSettingsPreset">Fixture settings preset</label>
+  <select id="testSettingsPreset"><option value="walk">Walk · North Up</option><option value="scout">Scout · Heading Up</option></select>
+  <button type="button" id="testSettingsSave">Save test preset</button>
+  <p id="testSettingsSummary"></p>
+ </details>
  <p id="testRecordStatus" role="status"></p>
 </dialog>
 <dialog id="offlineMaps" aria-labelledby="offlineTitle">
@@ -174,7 +181,7 @@
  <p id="settingsStatus" role="status"></p>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=fef4f13f54a9d8f8edc6"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+<script src="assets/geotiff.js?v=46a34c3ba7e19c06a194"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
 <form method="dialog"><button type="submit" aria-label="Close field guide">Close</button></form>
 <h2 id="fieldGuideTitle">Field guide</h2>
 <label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Campcraft</option><option value="edibles">Wild edibles</option><option value="regulations">PA Regulations</option></select>
@@ -202,7 +209,7 @@
  <article id="guideRuleBody" aria-live="polite"></article>
 </section>
 </dialog>
-<script src="field-layout.js?v=fef4f13f54a9d8f8edc6"></script><script src="field-offline.js?v=fef4f13f54a9d8f8edc6"></script><script src="field-records.js?v=fef4f13f54a9d8f8edc6"></script><script src="field-plants.js?v=fef4f13f54a9d8f8edc6"></script><script src="field-guide.js?v=fef4f13f54a9d8f8edc6"></script><script src="field-calls.js?v=fef4f13f54a9d8f8edc6"></script><script src="field-gps.js?v=fef4f13f54a9d8f8edc6"></script><script src="field-orientation.js?v=fef4f13f54a9d8f8edc6"></script><script src="scouting-geometry.js?v=fef4f13f54a9d8f8edc6"></script><script src="whitetail-scouting.js?v=fef4f13f54a9d8f8edc6"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-layout.js?v=46a34c3ba7e19c06a194"></script><script src="field-offline.js?v=46a34c3ba7e19c06a194"></script><script src="field-records.js?v=46a34c3ba7e19c06a194"></script><script src="field-plants.js?v=46a34c3ba7e19c06a194"></script><script src="field-guide.js?v=46a34c3ba7e19c06a194"></script><script src="field-calls.js?v=46a34c3ba7e19c06a194"></script><script src="field-gps.js?v=46a34c3ba7e19c06a194"></script><script src="field-orientation.js?v=46a34c3ba7e19c06a194"></script><script src="scouting-geometry.js?v=46a34c3ba7e19c06a194"></script><script src="whitetail-scouting.js?v=46a34c3ba7e19c06a194"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
  if(![east,north,radius,spacing].every(Number.isFinite)||radius<=0||radius>1000||spacing<5||spacing>30)throw Error('Invalid grid bounds');
