@@ -21,17 +21,31 @@
     });
   }
 
+  function sameDownload(left,right){
+    return (left.pixels||1440)===right.pixels&&[...left.min,...left.max]
+      .every((value,i)=>Math.abs(value-(i<2?right.min[i]:right.max[i-2]))<2);
+  }
+
   function saveArea(db,area){
     return new Promise((resolve,reject)=>{
       const tx=db.transaction('maps','readwrite'), maps=tx.objectStore('maps');
-      let full=false;
-      const count=maps.count();
-      count.onsuccess=()=>{
-        full=count.result>=limit;
+      let full=false, duplicate=false;
+      const saved=maps.getAll();
+      saved.onsuccess=()=>{
+        const previous=saved.result.find(item=>sameDownload(item,area));
+        duplicate=Boolean(previous);
+        if(previous){
+          if(area.elevation&&!previous.elevation){
+            maps.put({...previous,elevation:area.elevation});
+            duplicate=false;
+          }
+          return;
+        }
+        full=saved.result.length>=limit;
         if(full)tx.abort();
         else maps.add(area);
       };
-      tx.oncomplete=resolve;
+      tx.oncomplete=()=>resolve(!duplicate);
       tx.onabort=()=>reject(full?new Error('Delete an area before saving another (six-area limit).'):tx.error);
     });
   }
@@ -62,7 +76,7 @@
     return blob;
   }
 
-  function initialize({map,L,gps,navigate}){
+  function initialize({map,L,gps,navigate,captureElevation}){
     if(!document.documentElement.hasAttribute('data-isolated-preview')||
       !navigator.serviceWorker||!root.indexedDB||!root.isSecureContext)return;
     const scope=new URL('./',location.href);
@@ -72,12 +86,15 @@
     const lastAreaKey='keystone-field-preview-last-offline:'+scope.pathname;
     const remember=id=>{try{if(id)localStorage.setItem(lastAreaKey,id);else localStorage.removeItem(lastAreaKey)}catch{}};
     const lastArea=()=>{try{return localStorage.getItem(lastAreaKey)}catch{return null}};
-    const estimate=get('offlineEstimate');
-    quality.onchange=()=>{
+    const estimate=get('offlineEstimate'),includeElevation=get('offlineElevation');
+    const updateEstimate=()=>{
       const {size,cap}=resolutions[quality.value];
       estimate.textContent=size+' × '+size+' pixels. Allow up to '+cap+' MiB per area and about 7 MiB for the app and guides.';
+      includeElevation.disabled=radius.value!=='1';
+      if(includeElevation.disabled)includeElevation.checked=false;
     };
-    quality.onchange();
+    quality.onchange=radius.onchange=updateEstimate;
+    updateEstimate();
     const cancel=get('offlineCancel'), coverage=get('offlineCoverage'), reset=get('offlineOnlineMap');
     let database;
     const db=()=>database??=openDatabase(scope).catch(error=>{database=null;throw error});
@@ -134,13 +151,13 @@
     async function refresh(){
       areas=await store(await db(),'readonly',os=>os.getAll());
       areas.sort((a,b)=>b.created-a.created);
-      const stored=areas.reduce((bytes,area)=>bytes+area.blob.size,0);
+      const stored=areas.reduce((bytes,area)=>bytes+area.blob.size+(area.elevation?.samples.byteLength||0),0);
       get('offlineStorage').textContent=areas.length+' of '+limit+' areas saved · '+Math.ceil(stored/1024)+' KiB';
       list.replaceChildren();
       for(const area of areas){
         const item=document.createElement('li');
         const title=document.createElement('span');
-        title.textContent=area.label+' · '+(area.pixels||1440)+' px wide · '+Math.ceil(area.blob.size/1024)+' KiB';
+        title.textContent=area.label+' · '+(area.pixels||1440)+' px wide · '+Math.ceil(area.blob.size/1024)+' KiB'+(area.elevation?' · scouting elevation':'');
         const open=document.createElement('button'), remove=document.createElement('button'), guide=document.createElement('button');
         open.textContent='Show area'; remove.textContent='Delete'; guide.textContent='Navigate to center';
         open.onclick=()=>{show(area);panel.close()};
@@ -181,6 +198,9 @@
       const resolution=resolutions[quality.value];
       const xy=grid.project(point);
       const min=[xy.x-half,xy.y-half],max=[xy.x+half,xy.y+half];
+      const coverage={min,max,pixels:resolution.size};
+      const wantsElevation=includeElevation.checked&&!includeElevation.disabled;
+      const width=2*Number(radius.value);
       const query=new URLSearchParams({f:'image',bbox:[...min,...max].join(','),bboxSR:'3857',
         imageSR:'3857',size:resolution.size+','+resolution.size,format:'jpg',dpi:'96'});
       const signal=(controller=new AbortController()).signal;
@@ -188,7 +208,14 @@
       save.disabled=true;
       status.textContent='Preparing offline app…';
       try{
-        if((await refresh()).length>=limit)throw new Error('Delete an area before saving another (six-area limit).');
+        const saved=await refresh();
+        signal.throwIfAborted();
+        const previous=saved.find(area=>sameDownload(area,coverage));
+        if(previous&&(!wantsElevation||previous.elevation)){
+          status.textContent='This area and detail level are already saved.';
+          return;
+        }
+        if(!previous&&saved.length>=limit)throw new Error('Delete an area before saving another (six-area limit).');
         const registration=await navigator.serviceWorker.register(new URL('preview-offline-worker.js',scope),{scope:scope.pathname});
         const deadline=Date.now()+45000;
         while(registration.active?.state!=='activated'){
@@ -198,14 +225,22 @@
         }
         signal.throwIfAborted();
         status.textContent='Downloading USGS topographic image…';
-        const blob=await imageDownload(source+'?'+query,resolution,signal,(bytes,total)=>{
+        const blob=previous?.blob||await imageDownload(source+'?'+query,resolution,signal,(bytes,total)=>{
           status.textContent='Downloading '+Math.ceil(bytes/1024)+' KiB'+(total?' of '+Math.ceil(total/1024)+' KiB':'')+'…';
         });
         signal.throwIfAborted();
-        const label=point.lat.toFixed(4)+', '+point.lng.toFixed(4)+' · '+(2*Number(radius.value))+' km';
-        await saveArea(await db(),{id:crypto.randomUUID(),created:Date.now(),label,min,max,pixels:resolution.size,blob});
+        let elevation;
+        if(wantsElevation){
+          status.textContent='Downloading USGS scouting elevation…';
+          try{elevation=await captureElevation(point,signal)}catch{signal.throwIfAborted()}
+        }
+        signal.throwIfAborted();
+        const label=point.lat.toFixed(4)+', '+point.lng.toFixed(4)+' · '+width+' km';
+        const savedNew=await saveArea(await db(),{id:crypto.randomUUID(),created:Date.now(),label,...coverage,blob,elevation});
         await refresh();
-        status.textContent='Downloaded '+Math.ceil(blob.size/1024)+' KiB. Use Show area to view it.';
+        if(wantsElevation&&!elevation)status.textContent='Topo map saved. USGS scouting elevation was unavailable. Retry to add elevation.';
+        else if(savedNew)status.textContent='Downloaded '+Math.ceil(blob.size/1024)+' KiB'+(elevation?' plus scouting elevation':'')+'. Use Show area to view it.';
+        else status.textContent='This area and detail level are already saved.';
       }catch(error){
         status.textContent=signal.aborted?'Download cancelled.':error?.message||'Map storage unavailable.';
       }finally{
@@ -227,6 +262,24 @@
       }
     }).catch(()=>{});
     return {
+      async findElevation(request){
+        const maps=await store(await db(),'readonly',os=>os.getAll());
+        for(const area of maps){
+          const elevation=area.elevation;
+          if(elevation?.spacing!==request.spacing)continue;
+          const {bbox,spacing,n,samples}=elevation;
+          const x=Math.round((request.bbox[0]-bbox[0])/spacing);
+          const y=Math.round((bbox[3]-request.bbox[3])/spacing);
+          if(x<0||y<0||x+request.n>n||y+request.n>n)continue;
+          const west=bbox[0]+x*spacing,north=bbox[3]-y*spacing,span=request.n*spacing;
+          const grid=Array.from({length:request.n},(_,row)=>{
+            const offset=(y+row)*n+x;
+            return Array.from(samples.subarray(offset,offset+request.n));
+          });
+          return {...request,bbox:[west,north-span,west+span,north],grid,offline:true};
+        }
+        return null;
+      },
       hasOnlineLayer:layer=>map.hasLayer(layer)||layersBefore.includes(layer),
       setOnlineLayer(layer,enabled){
         if(active&&layer instanceof L.TileLayer){
