@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="baa25a96b0bceb7c6d77"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=baa25a96b0bceb7c6d77"><link rel="stylesheet" href="assets/leaflet.css?v=baa25a96b0bceb7c6d77"><script src="assets/leaflet.js?v=baa25a96b0bceb7c6d77"></script><script src="vendor/leaflet-rotate.js?v=baa25a96b0bceb7c6d77"></script><script src="assets/proj4.js?v=baa25a96b0bceb7c6d77"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="4fe949201e4da5ce88fc"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=4fe949201e4da5ce88fc"><link rel="stylesheet" href="assets/leaflet.css?v=4fe949201e4da5ce88fc"><script src="assets/leaflet.js?v=4fe949201e4da5ce88fc"></script><script src="vendor/leaflet-rotate.js?v=4fe949201e4da5ce88fc"></script><script src="assets/proj4.js?v=4fe949201e4da5ce88fc"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -70,7 +70,7 @@
  <h2 id="toolsTitle">Field tools</h2>
  <section class="toolsSection" aria-label="Map and GPS tools"><h3>Map and GPS</h3><div id="mapTools"><button id="measureTool">Measure</button><button id="clearMeasure" hidden>Clear measure</button><button id="copyPoint" hidden>Copy point</button><button id="offlineOpen" hidden>Offline maps</button><button id="testRecordsOpen" hidden>Test records</button><button id="locationOpen" type="button">Find location</button><button id="settingsOpen" type="button">Settings</button></div></section>
  <section id="mobileToolLinks" class="toolsSection" aria-label="Field resources" hidden><h3>Field resources</h3><button type="button" data-screen="mobileSavedScreen">Saved locations</button><button type="button" data-screen="mobileJournalScreen">Journal</button><button type="button" data-screen="fieldGuide">Field guide</button></section>
- <section class="toolsSection toolsGuides" aria-label="Field guides"><h3>Field guides</h3><button type="button" data-guide="camp">Bushcraft</button><button type="button" data-guide="edibles">Wild Edibles</button><button type="button" data-guide="regulations">PA Regulations</button><button type="button" id="callsOpen">Wildlife Calls</button></section>
+ <section class="toolsSection toolsGuides" aria-label="Field guides"><h3>Field guides</h3><button type="button" data-guide="camp">Bushcraft</button><button type="button" data-guide="edibles">Wild Edibles</button><button type="button" data-guide="mushrooms">Mushroom Guide</button><button type="button" data-guide="regulations">PA Regulations</button><button type="button" id="callsOpen">Wildlife Calls</button></section>
 </dialog>
 <dialog id="locationSearch" class="mobileScreen" aria-labelledby="locationTitle">
  <form method="dialog" class="screenReturn"><button>Back to map</button></form>
@@ -203,10 +203,10 @@
  <p id="settingsStatus" role="status"></p>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=baa25a96b0bceb7c6d77"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+<script src="assets/geotiff.js?v=4fe949201e4da5ce88fc"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
 <form method="dialog"><button type="submit" aria-label="Close field guide">Close</button></form>
 <h2 id="fieldGuideTitle">Field guide</h2>
-<label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Campcraft</option><option value="edibles">Wild edibles</option><option value="regulations">PA Regulations</option></select>
+<label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Campcraft</option><option value="edibles">Wild edibles</option><option value="mushrooms">Mushrooms</option><option value="regulations">PA Regulations</option></select>
 <section id="guideHunting" aria-label="Hunting and fishing">
 <label for="guideSpecies">Species</label><select id="guideSpecies"></select>
 <p id="guideNote"></p>
@@ -224,6 +224,16 @@
  <label for="guidePlant">Plant</label><select id="guidePlant"></select>
  <article id="guidePlantBody" aria-live="polite"></article>
 </section>
+<section id="guideMushrooms" aria-label="Pennsylvania mushroom field guide" hidden>
+ <p><strong>Suspected poisoning?</strong> Call <a href="tel:18002221222">Poison Control at 1-800-222-1222</a> now. Call <a href="tel:911">911</a> for collapse, seizure, trouble breathing or inability to wake. Symptoms can be delayed. <a href="https://www.poison.org/articles/wild-mushroom-warning" target="_blank" rel="noopener noreferrer">Poison Control guidance</a></p>
+ <p>This starter collection covers 11 species. Use it for identification and general information. Have a qualified local mushroom expert confirm any specimen before consumption.</p>
+ <p>Check collection rules with the land manager. Gathering mushrooms on Pennsylvania Game Commission lands requires permission.</p>
+ <label for="mushroomSearch">Search mushrooms</label><input type="search" id="mushroomSearch" autocomplete="off">
+ <label for="mushroomSeason">Fruiting season</label><select id="mushroomSeason"><option value="">All seasons</option><option>Spring</option><option>Summer</option><option>Fall</option><option>Winter</option></select>
+ <p id="mushroomStatus" role="status"></p>
+ <label for="mushroomSpecies">Mushroom species</label><select id="mushroomSpecies"></select>
+ <article id="mushroomBody"></article>
+</section>
 <section id="guideRegulations" aria-label="Pennsylvania regulations" hidden>
  <p>Sources checked December 11, 2026. Dates and limits are a published snapshot.</p>
  <label for="guideRule">Species and season</label><select id="guideRule"></select>
@@ -231,7 +241,7 @@
  <article id="guideRuleBody" aria-live="polite"></article>
 </section>
 </dialog>
-<script src="field-layout.js?v=baa25a96b0bceb7c6d77"></script><script src="field-offline.js?v=baa25a96b0bceb7c6d77"></script><script src="field-records.js?v=baa25a96b0bceb7c6d77"></script><script src="field-plants.js?v=baa25a96b0bceb7c6d77"></script><script src="field-guide.js?v=baa25a96b0bceb7c6d77"></script><script src="field-calls.js?v=baa25a96b0bceb7c6d77"></script><script src="field-gps.js?v=baa25a96b0bceb7c6d77"></script><script src="field-location.js?v=baa25a96b0bceb7c6d77"></script><script src="field-orientation.js?v=baa25a96b0bceb7c6d77"></script><script src="scouting-geometry.js?v=baa25a96b0bceb7c6d77"></script><script src="whitetail-scouting.js?v=baa25a96b0bceb7c6d77"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-layout.js?v=4fe949201e4da5ce88fc"></script><script src="field-offline.js?v=4fe949201e4da5ce88fc"></script><script src="field-records.js?v=4fe949201e4da5ce88fc"></script><script src="field-plants.js?v=4fe949201e4da5ce88fc"></script><script src="field-mushrooms.js?v=4fe949201e4da5ce88fc"></script><script src="field-guide.js?v=4fe949201e4da5ce88fc"></script><script src="field-calls.js?v=4fe949201e4da5ce88fc"></script><script src="field-gps.js?v=4fe949201e4da5ce88fc"></script><script src="field-location.js?v=4fe949201e4da5ce88fc"></script><script src="field-orientation.js?v=4fe949201e4da5ce88fc"></script><script src="scouting-geometry.js?v=4fe949201e4da5ce88fc"></script><script src="whitetail-scouting.js?v=4fe949201e4da5ce88fc"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
  if(![east,north,radius,spacing].every(Number.isFinite)||radius<=0||radius>1000||spacing<5||spacing>30)throw Error('Invalid grid bounds');
