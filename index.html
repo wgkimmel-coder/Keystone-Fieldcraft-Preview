@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="8d7bcd60f15e11c4c0f4"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=8d7bcd60f15e11c4c0f4"><link rel="stylesheet" href="assets/leaflet.css?v=8d7bcd60f15e11c4c0f4"><script src="assets/leaflet.js?v=8d7bcd60f15e11c4c0f4"></script><script src="vendor/leaflet-rotate.js?v=8d7bcd60f15e11c4c0f4"></script><script src="assets/proj4.js?v=8d7bcd60f15e11c4c0f4"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="21b53e8a62a1c209214f"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=21b53e8a62a1c209214f"><link rel="stylesheet" href="assets/leaflet.css?v=21b53e8a62a1c209214f"><script src="assets/leaflet.js?v=21b53e8a62a1c209214f"></script><script src="vendor/leaflet-rotate.js?v=21b53e8a62a1c209214f"></script><script src="assets/proj4.js?v=21b53e8a62a1c209214f"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -203,7 +203,7 @@
  <p id="settingsStatus" role="status"></p>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=8d7bcd60f15e11c4c0f4"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+<script src="assets/geotiff.js?v=21b53e8a62a1c209214f"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
 <form method="dialog"><button type="submit" aria-label="Close field guide">Close</button></form>
 <h2 id="fieldGuideTitle">Field guide</h2>
 <label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Campcraft</option><option value="edibles">Wild edibles</option><option value="regulations">PA Regulations</option></select>
@@ -231,7 +231,7 @@
  <article id="guideRuleBody" aria-live="polite"></article>
 </section>
 </dialog>
-<script src="field-layout.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-offline.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-records.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-plants.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-guide.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-calls.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-gps.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-location.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-orientation.js?v=8d7bcd60f15e11c4c0f4"></script><script src="scouting-geometry.js?v=8d7bcd60f15e11c4c0f4"></script><script src="whitetail-scouting.js?v=8d7bcd60f15e11c4c0f4"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-layout.js?v=21b53e8a62a1c209214f"></script><script src="field-offline.js?v=21b53e8a62a1c209214f"></script><script src="field-records.js?v=21b53e8a62a1c209214f"></script><script src="field-plants.js?v=21b53e8a62a1c209214f"></script><script src="field-guide.js?v=21b53e8a62a1c209214f"></script><script src="field-calls.js?v=21b53e8a62a1c209214f"></script><script src="field-gps.js?v=21b53e8a62a1c209214f"></script><script src="field-location.js?v=21b53e8a62a1c209214f"></script><script src="field-orientation.js?v=21b53e8a62a1c209214f"></script><script src="scouting-geometry.js?v=21b53e8a62a1c209214f"></script><script src="whitetail-scouting.js?v=21b53e8a62a1c209214f"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
  if(![east,north,radius,spacing].every(Number.isFinite)||radius<=0||radius>1000||spacing<5||spacing>30)throw Error('Invalid grid bounds');
@@ -1000,6 +1000,16 @@ const stateForests=vectorOverlay([[stateForestSource,[4]]],'#369766','DCNR State
   [properties?.DistrictName?'District: '+properties.DistrictName:null,'Boundary from DCNR. Confirm local hunting rules, closures, and legal access.'].filter(Boolean).join('. '),
   'Official DCNR hunting information','https://www.pa.gov/agencies/dcnr/recreation/what-to-do/hunting'),
 });
+const stateForestTrails=vectorOverlay([[stateForestSource,[1,2]]],'#65c9a8','DCNR State Forest hiking trails and access',{
+ minZoom:12,fields:['NAME01','MGMT','UPDATE_','Skill_Level'],
+ details:properties=>{
+  const name=properties?.NAME01||'State Forest hiking trail or access point';
+  const date=Number.isFinite(properties?.UPDATE_)?new Date(properties.UPDATE_).toISOString().slice(0,10):'unavailable';
+  const info=[properties?.MGMT,properties?.Skill_Level?'Published skill level: '+properties.Skill_Level:null,
+   'Provider record date: '+date,'Check local access and closures. A trail access point does not designate parking.'];
+  return featureDetails(name,info.filter(Boolean).join(' · '),'Official DCNR trail and access data',stateForestSource);
+ },
+});
 const overlayChoices={
  'DCNR deer-season access roads':seasonalRoadLayer(),
  'USFS full-size vehicle roads':officialMotorLayer(1,'#e2a35d',false),
@@ -1018,6 +1028,7 @@ const overlayChoices={
  'USGS contours':usContours,
  'PA State Game Lands':gameLands,
  'PA State Forests':stateForests,
+ 'DCNR State Forest trails and access':stateForestTrails,
  'PGC parking and gates':vectorOverlay([[pasdaPgc,[9,12]]],'#65ff65','Parking and gates',{minZoom:12}),
  'PGC roads and trails (preview)':vectorOverlay([[pasdaPgc,[8,13]]],'#d59d63','Game Lands roads and trails',{minZoom:12}),
  'PA Wildlife Management Units':wmu,
@@ -1065,7 +1076,7 @@ layersButton.onclick=()=>showLayers(layersMenu.hidden);
 layersContainer.prepend(layersButton);
 keystoneFieldLayout.groupLayers(map,layersContainer,{
  Terrain:['USGS contours','Terrain shading','USGS hydrography'],
- Hunting:['PA State Game Lands','PA State Forests','PA Wildlife Management Units','PGC parking and gates','PGC roads and trails (preview)','PGC pheasant allocation sites'],
+ Hunting:['PA State Game Lands','PA State Forests','DCNR State Forest trails and access','PA Wildlife Management Units','PGC parking and gates','PGC roads and trails (preview)','PGC pheasant allocation sites'],
  Fishing:['Trout — stocked waters','Trout — stocked sections','PFBC Best Fishing Waters','Trout — Class A wild streams','Trout — natural reproduction','Trout — wilderness streams','Fishing and boating access','Fishing special regulations'],
  Habitat:['USGS land cover (2021)','State Forest openings','PGC ponds and wetlands (preview)'],
  'Motorized Recreation and Camping':['DCNR deer-season access roads','USFS full-size vehicle roads','USFS designated ATV trails','DCNR designated motorized campsites','DCNR designated primitive sites']
