@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="86d598bf40705bc4ba87"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=86d598bf40705bc4ba87"><link rel="stylesheet" href="assets/leaflet.css?v=86d598bf40705bc4ba87"><script src="assets/leaflet.js?v=86d598bf40705bc4ba87"></script><script src="vendor/leaflet-rotate.js?v=86d598bf40705bc4ba87"></script><script src="assets/proj4.js?v=86d598bf40705bc4ba87"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="8d7bcd60f15e11c4c0f4"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=8d7bcd60f15e11c4c0f4"><link rel="stylesheet" href="assets/leaflet.css?v=8d7bcd60f15e11c4c0f4"><script src="assets/leaflet.js?v=8d7bcd60f15e11c4c0f4"></script><script src="vendor/leaflet-rotate.js?v=8d7bcd60f15e11c4c0f4"></script><script src="assets/proj4.js?v=8d7bcd60f15e11c4c0f4"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -42,7 +42,7 @@
 <a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">National Weather Service</a>
 <button type="button" id="scoutWindLookup" disabled>Load NWS wind forecast</button>
 <p id="scoutWindStatus" role="status"></p>
-<button type="button" id="scoutAccessCheck" disabled>Check mapped access</button><p id="scoutAccessStatus" role="status"></p><label>Access <select id="accessFilter"><option value="all">All</option><option>Easy</option><option>Moderate</option><option>Difficult</option><option>Very difficult</option><option value="unknown">Unknown</option></select></label> <label>Preference <select id="accessPreference"><option value="species">Terrain priority</option><option value="potential">Overall scouting potential</option><option value="easy">Easier access</option><option value="remote">Farther from reference point</option></select></label><p id="potentialNote" hidden>Overall potential uses experimental terrain weights. Access remains separate.</p></details><p style="font-size:.85rem">Analyze uses downloaded elevation offline or requests it from USGS online. Terrain clues are not proof of deer activity.</p><div id="resultsList"></div><p id="accessStatus">Set parking independently of your scouting area. Distance works outside the scan; approach grade requires elevation coverage.</p><p id="habitatStatus" role="status"></p><div id="candidateDetails" style="padding:12px;border:1px solid #849985;border-radius:8px" hidden></div><details><summary>Technical analysis details</summary><p id="profile"></p><canvas id="section" width="465" height="160" hidden></canvas><pre id="status" role="status">Ready</pre><canvas id="map" width="465" height="465"></canvas></details><details><summary>Map legend &amp; limitations</summary><p>Orange: saddle; green: bench; red: ridge; blue: drainage. Verify access and hunting permission.</p></details></div></section>
+<button type="button" id="scoutAccessCheck" disabled>Check mapped access</button><p id="scoutAccessStatus" role="status"></p><label>Access <select id="accessFilter"><option value="all">All</option><option>Easy</option><option>Moderate</option><option>Difficult</option><option>Very difficult</option><option value="unknown">Unknown</option></select></label> <label>Preference <select id="accessPreference"><option value="species">Terrain priority</option><option value="potential">Overall scouting potential</option><option value="easy">Easier access</option><option value="remote">Farther from reference point</option></select></label><p id="potentialNote" hidden>Overall potential uses experimental terrain weights. Access remains separate.</p></details><p style="font-size:.85rem">Analyze uses downloaded elevation offline or requests it from USGS online. Terrain clues are not proof of deer activity.</p><div id="resultsList"></div><p id="accessStatus">Set parking independently of your scouting area. Distance works outside the scan; approach grade requires elevation coverage.</p><p id="roadScoutStatus" role="status"></p><p id="habitatStatus" role="status"></p><div id="candidateDetails" style="padding:12px;border:1px solid #849985;border-radius:8px" hidden></div><details><summary>Technical analysis details</summary><p id="profile"></p><canvas id="section" width="465" height="160" hidden></canvas><pre id="status" role="status">Ready</pre><canvas id="map" width="465" height="465"></canvas></details><details><summary>Map legend &amp; limitations</summary><p>Orange: saddle; green: bench; red: ridge; blue: drainage. Verify access and hunting permission.</p></details></div></section>
 <section id="savedView" aria-label="Saved" hidden><h2>Saved</h2><p id="savedSummary"></p><div id="savedProperties"></div></section>
 <section id="journalView" aria-label="Journal" hidden><h2>Journal</h2><p>The journal is unavailable in this field-test preview.</p></section>
 <section id="moreView" aria-label="More" hidden><h2>More</h2><button type="button" id="guideOpen">Field guide</button></section>
@@ -68,9 +68,28 @@
 <dialog id="toolsDialog" aria-labelledby="toolsTitle">
  <form method="dialog"><button type="submit" aria-label="Close field tools">Back to map</button></form>
  <h2 id="toolsTitle">Field tools</h2>
- <section class="toolsSection" aria-label="Map and GPS tools"><h3>Map and GPS</h3><div id="mapTools"><button id="measureTool">Measure</button><button id="clearMeasure" hidden>Clear measure</button><button id="copyPoint" hidden>Copy point</button><button id="offlineOpen" hidden>Offline maps</button><button id="testRecordsOpen" hidden>Test records</button><button id="settingsOpen" type="button">Settings</button></div></section>
+ <section class="toolsSection" aria-label="Map and GPS tools"><h3>Map and GPS</h3><div id="mapTools"><button id="measureTool">Measure</button><button id="clearMeasure" hidden>Clear measure</button><button id="copyPoint" hidden>Copy point</button><button id="offlineOpen" hidden>Offline maps</button><button id="testRecordsOpen" hidden>Test records</button><button id="locationOpen" type="button">Find location</button><button id="settingsOpen" type="button">Settings</button></div></section>
  <section id="mobileToolLinks" class="toolsSection" aria-label="Field resources" hidden><h3>Field resources</h3><button type="button" data-screen="mobileSavedScreen">Saved locations</button><button type="button" data-screen="mobileJournalScreen">Journal</button><button type="button" data-screen="fieldGuide">Field guide</button></section>
  <section class="toolsSection toolsGuides" aria-label="Field guides"><h3>Field guides</h3><button type="button" data-guide="camp">Bushcraft</button><button type="button" data-guide="edibles">Wild Edibles</button><button type="button" data-guide="regulations">PA Regulations</button><button type="button" id="callsOpen">Wildlife Calls</button></section>
+</dialog>
+<dialog id="locationSearch" class="mobileScreen" aria-labelledby="locationTitle">
+ <form method="dialog" class="screenReturn"><button>Back to map</button></form>
+ <h2 id="locationTitle">Find location</h2>
+ <form id="locationForm">
+  <label for="locationQuery">Address, place, ZIP code or coordinates</label>
+  <input type="search" id="locationQuery" placeholder="40.62, -76.39" maxlength="160" autocomplete="off">
+  <button type="submit">Search</button>
+ </form>
+ <p>Submitted text goes to Photon. Avoid confidential addresses. Decimal coordinates stay on this device.</p>
+ <p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://github.com/komoot/photon" target="_blank" rel="noopener">Photon</a></p>
+ <p id="locationStatus" role="status"></p>
+ <div id="locationResults"></div>
+ <div>
+  <button type="button" id="locationScout" disabled>Use as scout area</button>
+  <button type="button" id="locationStart" disabled>Set starting point</button>
+  <button type="button" id="locationMark" disabled>Mark this location</button>
+  <button type="button" id="locationClear" hidden>Clear search marker</button>
+ </div>
 </dialog>
 <dialog id="wildlifeCalls" class="mobileScreen" aria-labelledby="callTitle">
  <form method="dialog" class="screenReturn"><button>Back to map</button></form>
@@ -176,12 +195,15 @@
 <dialog id="mobileSettingsScreen" class="mobileScreen" aria-labelledby="mobileSettingsTitle">
  <form method="dialog" class="screenReturn"><button>Back to map</button></form><h2 id="mobileSettingsTitle">Settings</h2>
  <p>Save the current map, GPS orientation and scouting preferences for future sessions.</p>
+ <label><input type="checkbox" id="avoidRoads" checked> Avoid Roads when mapped coverage is available</label>
+ <label for="openingMapLocation">Opening map location</label>
+ <select id="openingMapLocation"><option value="gps">Current GPS Location</option><option value="last">Last Viewed Location</option></select>
  <button id="settingsSave" type="button">Save as Default</button>
  <button id="settingsRestore" type="button">Restore Defaults</button>
  <p id="settingsStatus" role="status"></p>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=86d598bf40705bc4ba87"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+<script src="assets/geotiff.js?v=8d7bcd60f15e11c4c0f4"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
 <form method="dialog"><button type="submit" aria-label="Close field guide">Close</button></form>
 <h2 id="fieldGuideTitle">Field guide</h2>
 <label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Campcraft</option><option value="edibles">Wild edibles</option><option value="regulations">PA Regulations</option></select>
@@ -209,7 +231,7 @@
  <article id="guideRuleBody" aria-live="polite"></article>
 </section>
 </dialog>
-<script src="field-layout.js?v=86d598bf40705bc4ba87"></script><script src="field-offline.js?v=86d598bf40705bc4ba87"></script><script src="field-records.js?v=86d598bf40705bc4ba87"></script><script src="field-plants.js?v=86d598bf40705bc4ba87"></script><script src="field-guide.js?v=86d598bf40705bc4ba87"></script><script src="field-calls.js?v=86d598bf40705bc4ba87"></script><script src="field-gps.js?v=86d598bf40705bc4ba87"></script><script src="field-orientation.js?v=86d598bf40705bc4ba87"></script><script src="scouting-geometry.js?v=86d598bf40705bc4ba87"></script><script src="whitetail-scouting.js?v=86d598bf40705bc4ba87"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-layout.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-offline.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-records.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-plants.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-guide.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-calls.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-gps.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-location.js?v=8d7bcd60f15e11c4c0f4"></script><script src="field-orientation.js?v=8d7bcd60f15e11c4c0f4"></script><script src="scouting-geometry.js?v=8d7bcd60f15e11c4c0f4"></script><script src="whitetail-scouting.js?v=8d7bcd60f15e11c4c0f4"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
  if(![east,north,radius,spacing].every(Number.isFinite)||radius<=0||radius>1000||spacing<5||spacing>30)throw Error('Invalid grid bounds');
@@ -379,7 +401,7 @@ function angularTerrain(grid,x,y,spacing,reach){
 function shortlist(points,n,spacing=10,radius=457.2,filter='all',trace){
  const inside=points.filter(p=>Math.hypot(p.x-(n-1)/2,p.y-(n-1)/2)*spacing<=radius&&(filter==='all'||p.type===filter));
  const priority={saddle:0,bench:1,ridge:2,drainage:3};
- const ranked=inside.sort((a,b)=>priority[a.type]-priority[b.type]||b.strength-a.strength);
+ const ranked=inside.sort((a,b)=>priority[a.type]-priority[b.type]||(b.roadRankStrength??b.strength)-(a.roadRankStrength??a.strength));
  const picked=[];
  for(const p of ranked){
   if(picked.length>=8){
@@ -618,6 +640,19 @@ function projectGeometry(feature){
  if(type==='LineString')return [coordinates.map(project)];
  return coordinates.map(line=>line.map(project));
 }
+async function mappedRoads(bbox,signal){
+ const [w,s,e,n]=bbox,padding=100;
+ const corners=[toLL(w-padding,s-padding),toLL(w-padding,n+padding),toLL(e+padding,s-padding),toLL(e+padding,n+padding)];
+ const lat=corners.map(p=>p[0]),lon=corners.map(p=>p[1]);
+ const request=arcQuery([Math.min(...lon),Math.min(...lat),Math.max(...lon),Math.max(...lat)]);
+ request.set('outFields','OBJECTID');
+ const available=await Promise.allSettled(keystoneWhitetail.roadSources.map(async([root,id])=>{
+  const found=await queryLayers([[root,[id]]],request,AbortSignal.any([signal,AbortSignal.timeout(8000)]),f=>['LineString','MultiLineString'].includes(f.geometry?.type));
+  return found.map(projectGeometry);
+ }));
+ return {lines:available.flatMap(entry=>entry.status==='fulfilled'?entry.value:[]),
+  missing:available.flatMap((entry,i)=>entry.status==='rejected'?[keystoneWhitetail.roadSources[i][2]]:[])};
+}
 function seasonalRoadSchedule(properties={}){
  const stamp=value=>Number.isFinite(value)?new Date(value).toISOString().slice(0,10):null;
  const {Date_Opened,Date_Closed,Date_ReOpened,Date_ReClosed,LastEditedDate}=properties;
@@ -721,10 +756,11 @@ function reportLayer(layer,state){
 }
 
 function featureLabel(properties,kind){
- const keys=kind==='wmu'?['WMU_ID','WMU','WMU_NAME','NAME']:['SGL','SGL_NUM','SGL_NUMBER','GAMELAND','GAME_LAND','NAME'];
+ const keys=kind==='forest'?['SF_NAME']:kind==='wmu'?['WMU_ID','WMU','WMU_NAME','NAME']:['SGL','SGL_NUM','SGL_NUMBER','GAMELAND','GAME_LAND','NAME'];
  const fields=Object.fromEntries(Object.entries(properties||{}).map(([key,value])=>[key.toUpperCase(),value]));
  const value=keys.map(key=>String(fields[key]??'').trim()).find(Boolean);
  if(!value)return '';
+ if(kind==='forest')return /state forest$/i.test(value)?value:value+' State Forest';
  return kind==='wmu'?(/^WMU/i.test(value)?value:'WMU '+value):(/^(SGL|STATE GAME)/i.test(value)?value:'SGL '+value);
 }
 
@@ -957,6 +993,13 @@ function seasonalRoadLayer(){
   },
  });
 }
+const stateForestSource='https://www.gis.dcnr.pa.gov/agsprod/rest/services/BOF/State_Forests/MapServer';
+const stateForests=vectorOverlay([[stateForestSource,[4]]],'#369766','DCNR State Forest boundaries',{
+ minZoom:10,kind:'forest',where:'SubType=1',fields:['SF_Name','DistrictName','DistrictNumber','SubType'],
+ details:properties=>featureDetails(featureLabel(properties,'forest')||'State Forest',
+  [properties?.DistrictName?'District: '+properties.DistrictName:null,'Boundary from DCNR. Confirm local hunting rules, closures, and legal access.'].filter(Boolean).join('. '),
+  'Official DCNR hunting information','https://www.pa.gov/agencies/dcnr/recreation/what-to-do/hunting'),
+});
 const overlayChoices={
  'DCNR deer-season access roads':seasonalRoadLayer(),
  'USFS full-size vehicle roads':officialMotorLayer(1,'#e2a35d',false),
@@ -974,6 +1017,7 @@ const overlayChoices={
   }}),
  'USGS contours':usContours,
  'PA State Game Lands':gameLands,
+ 'PA State Forests':stateForests,
  'PGC parking and gates':vectorOverlay([[pasdaPgc,[9,12]]],'#65ff65','Parking and gates',{minZoom:12}),
  'PGC roads and trails (preview)':vectorOverlay([[pasdaPgc,[8,13]]],'#d59d63','Game Lands roads and trails',{minZoom:12}),
  'PA Wildlife Management Units':wmu,
@@ -1021,7 +1065,7 @@ layersButton.onclick=()=>showLayers(layersMenu.hidden);
 layersContainer.prepend(layersButton);
 keystoneFieldLayout.groupLayers(map,layersContainer,{
  Terrain:['USGS contours','Terrain shading','USGS hydrography'],
- Hunting:['PA State Game Lands','PA Wildlife Management Units','PGC parking and gates','PGC roads and trails (preview)','PGC pheasant allocation sites'],
+ Hunting:['PA State Game Lands','PA State Forests','PA Wildlife Management Units','PGC parking and gates','PGC roads and trails (preview)','PGC pheasant allocation sites'],
  Fishing:['Trout — stocked waters','Trout — stocked sections','PFBC Best Fishing Waters','Trout — Class A wild streams','Trout — natural reproduction','Trout — wilderness streams','Fishing and boating access','Fishing special regulations'],
  Habitat:['USGS land cover (2021)','State Forest openings','PGC ponds and wetlands (preview)'],
  'Motorized Recreation and Camping':['DCNR deer-season access roads','USFS full-size vehicle roads','USFS designated ATV trails','DCNR designated motorized campsites','DCNR designated primitive sites']
@@ -1038,7 +1082,7 @@ for(const [name,layer] of Object.entries({Topographic:topo,Satellite:satellite,S
  layer.on('remove',()=>reportLayer(layer));
 }
 topo.addTo(map);
-L.control.scale({imperial:true,metric:false}).addTo(map);document.getElementById('explore').onclick=()=>{document.getElementById('topo').scrollIntoView({block:'start'})};document.getElementById('scout').onclick=()=>{document.getElementById('scoutControls').scrollIntoView({block:'start'})};let startPoint=null,startMarker=null,settingStart=false,locked=false,rankedResults=[];const list=document.getElementById('resultsList');function resetList(){scoutLinks.clearLayers();accessRequest?.abort();windRequest?.abort();windRequest=null;windStatus.textContent='';windLookup.disabled=true;activeScan=openCandidate=null;scoutAccess.disabled=true;scoutAccessStatus.textContent='';rankedResults=[];list.replaceChildren()}document.getElementById('changeArea').onclick=()=>{if(document.getElementById('run').disabled)return;map.closePopup();cancelDrawing();huntRing=null;huntOutline.setLatLngs([]);document.getElementById('drawArea').textContent='Draw hunt boundary';document.getElementById('clearArea').hidden=true;areaChosen=false;selection.remove();locked=false;settingStart=false;measuring=false;document.getElementById('measureTool').textContent='Measure';markers.clearLayers();boundary.clearLayers();resetList();clearProfile();document.getElementById('selected').textContent='Tap map to set the new orange scouting point.'};const accessStatus=document.getElementById('accessStatus');
+L.control.scale({imperial:true,metric:false}).addTo(map);document.getElementById('explore').onclick=()=>{document.getElementById('topo').scrollIntoView({block:'start'})};document.getElementById('scout').onclick=()=>{document.getElementById('scoutControls').scrollIntoView({block:'start'})};let startPoint=null,startMarker=null,settingStart=false,locked=false,rankedResults=[];const list=document.getElementById('resultsList');function resetList(){document.getElementById('roadScoutStatus').textContent='';scoutLinks.clearLayers();accessRequest?.abort();windRequest?.abort();windRequest=null;windStatus.textContent='';windLookup.disabled=true;activeScan=openCandidate=null;scoutAccess.disabled=true;scoutAccessStatus.textContent='';rankedResults=[];list.replaceChildren()}document.getElementById('changeArea').onclick=()=>{if(document.getElementById('run').disabled)return;map.closePopup();cancelDrawing();huntRing=null;huntOutline.setLatLngs([]);document.getElementById('drawArea').textContent='Draw hunt boundary';document.getElementById('clearArea').hidden=true;areaChosen=false;selection.remove();locked=false;settingStart=false;measuring=false;document.getElementById('measureTool').textContent='Measure';markers.clearLayers();boundary.clearLayers();resetList();clearProfile();document.getElementById('selected').textContent='Tap map to set the new orange scouting point.'};const accessStatus=document.getElementById('accessStatus');
 document.getElementById('clearStart').onclick=()=>{
  if(document.getElementById('run').disabled)return;
  startPoint=null;
@@ -1058,7 +1102,21 @@ document.getElementById('start').onclick=()=>{if(document.getElementById('run').
  if(result.offline)scanStage.textContent='Reading downloaded USGS elevation…';
  abort.signal.throwIfAborted();const flat=result.grid.flat(),min=flat.reduce((a,b)=>Math.min(a,b),Infinity),max=flat.reduce((a,b)=>Math.max(a,b),-Infinity),scale=c.width/result.n;for(let y=0;y<result.n;y++)for(let x=0;x<result.n;x++){const v=Math.round(255*(result.grid[y][x]-min)/Math.max(1,max-min));ctx.fillStyle='rgb('+v+','+v+','+v+')';ctx.fillRect(x*scale,y*scale,scale+.2,scale+.2)}scanStage.textContent='Finding terrain features…';await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));abort.signal.throwIfAborted();const terrain=detectFeatures(result.grid,result.spacing);const insideCircle=(x,y)=>Math.hypot(result.bbox[0]+(x+.5)*result.spacing-center.east,
   result.bbox[3]-(y+.5)*result.spacing-center.north)<=radius;
- let pool=terrain.filter(p=>insideCircle(p.x,p.y)&&(filter==='all'||p.type===filter));if(huntRing)pool=pool.filter(p=>ringContains(huntRing.coords,result.bbox[0]+(p.x+.5)*result.spacing,result.bbox[3]-(p.y+.5)*result.spacing));const maxDistance=startPoint?Number(document.getElementById('maxDistance').value):0;let confirmedLand=null;if(document.getElementById('landMode').value==='sgl'){scanStage.textContent='Checking public land boundaries…';habitatStatus.textContent='Checking State Game Lands boundaries…';const features=confirmedLand=await scanLand(result,abort.signal);abort.signal.throwIfAborted();pool=pool.filter(p=>landContains(features,...toLL(result.bbox[0]+(p.x+.5)*result.spacing,result.bbox[3]-(p.y+.5)*result.spacing)))}if(maxDistance)pool=pool.filter(p=>Math.hypot(result.bbox[0]+(p.x+.5)*result.spacing-startPoint.east,result.bbox[3]-(p.y+.5)*result.spacing-startPoint.north)<=maxDistance*.9144);scanStage.textContent='Ranking terrain and estimating access…';await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));abort.signal.throwIfAborted();const groups=shortlist(pool,result.n,result.spacing,Infinity,filter).slice(0,5);let known=0;for(const p of groups){const ll=toLL(result.bbox[0]+(p.x+.5)*result.spacing,result.bbox[3]-(p.y+.5)*result.spacing);const marker=L.circleMarker(ll,{radius:17,bubblingMouseEvents:false,color:'white',weight:1,fillOpacity:.9,fillColor:{saddle:'orange',bench:'limegreen',ridge:'red',drainage:'deepskyblue',habitat:'#b69cff'}[p.type]}).bindPopup(p.type+' candidate · '+p.elevation.toFixed(1)+' m elevation · '+p.grade.toFixed(1)+'% local grade').on('click',()=>{showProfile(result.grid,p,result.spacing);showCandidate(p)}).addTo(markers);p.marker=marker;p.ll=ll;p.openDetails=()=>{showProfile(result.grid,p,result.spacing);showCandidate(p)};ctx.fillStyle={saddle:'orange',bench:'limegreen',ridge:'red',drainage:'deepskyblue',habitat:'#b69cff'}[p.type];ctx.beginPath();ctx.arc((p.x+.5)*scale,(p.y+.5)*scale,3,0,Math.PI*2);ctx.fill()}const ranked=groups;rankedResults=ranked;activeScan=result;result.center={...center};updateResultAccess(false);
+ let pool=terrain.filter(p=>insideCircle(p.x,p.y)&&(filter==='all'||p.type===filter));if(huntRing)pool=pool.filter(p=>ringContains(huntRing.coords,result.bbox[0]+(p.x+.5)*result.spacing,result.bbox[3]-(p.y+.5)*result.spacing));const maxDistance=startPoint?Number(document.getElementById('maxDistance').value):0;let confirmedLand=null;if(document.getElementById('landMode').value==='sgl'){scanStage.textContent='Checking public land boundaries…';habitatStatus.textContent='Checking State Game Lands boundaries…';const features=confirmedLand=await scanLand(result,abort.signal);abort.signal.throwIfAborted();pool=pool.filter(p=>landContains(features,...toLL(result.bbox[0]+(p.x+.5)*result.spacing,result.bbox[3]-(p.y+.5)*result.spacing)))}if(maxDistance)pool=pool.filter(p=>Math.hypot(result.bbox[0]+(p.x+.5)*result.spacing-startPoint.east,result.bbox[3]-(p.y+.5)*result.spacing-startPoint.north)<=maxDistance*.9144);scanStage.textContent='Ranking terrain and estimating access…';await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));const roadStatus=document.getElementById('roadScoutStatus');
+ if(document.getElementById('avoidRoads').checked){
+  if(!navigator.onLine)roadStatus.textContent='Road screening unavailable offline. Results are unscreened for roads.';
+  else{
+   scanStage.textContent='Checking mapped roads…';
+   const {lines,missing}=await mappedRoads(result.bbox,abort.signal);
+   abort.signal.throwIfAborted();
+   pool=pool.filter(p=>keystoneWhitetail.screenRoads(p,[result.bbox[0]+(p.x+.5)*result.spacing,
+    result.bbox[3]-(p.y+.5)*result.spacing],lines));
+   roadStatus.textContent=missing.length?
+    'Road coverage incomplete. Unavailable: '+missing.join(', ')+'. Available roads were used.':
+    'Candidates within 25 m of known mapped roads were excluded. Other roads may be present.';
+  }
+ }
+ abort.signal.throwIfAborted();const groups=shortlist(pool,result.n,result.spacing,Infinity,filter).slice(0,5);let known=0;for(const p of groups){const ll=toLL(result.bbox[0]+(p.x+.5)*result.spacing,result.bbox[3]-(p.y+.5)*result.spacing);const marker=L.circleMarker(ll,{radius:17,bubblingMouseEvents:false,color:'white',weight:1,fillOpacity:.9,fillColor:{saddle:'orange',bench:'limegreen',ridge:'red',drainage:'deepskyblue',habitat:'#b69cff'}[p.type]}).bindPopup(p.type+' candidate · '+p.elevation.toFixed(1)+' m elevation · '+p.grade.toFixed(1)+'% local grade').on('click',()=>{showProfile(result.grid,p,result.spacing);showCandidate(p)}).addTo(markers);p.marker=marker;p.ll=ll;p.openDetails=()=>{showProfile(result.grid,p,result.spacing);showCandidate(p)};ctx.fillStyle={saddle:'orange',bench:'limegreen',ridge:'red',drainage:'deepskyblue',habitat:'#b69cff'}[p.type];ctx.beginPath();ctx.arc((p.x+.5)*scale,(p.y+.5)*scale,3,0,Math.PI*2);ctx.fill()}const ranked=groups;rankedResults=ranked;activeScan=result;result.center={...center};updateResultAccess(false);
 const boundaryCoords=huntRing?.coords;
 result.allows=(x,y)=>{
  if(!insideCircle(x,y))return false;
@@ -1177,6 +1235,8 @@ function initializeSettings(){
   basemap:Object.keys(basemaps).find(name=>hasLayer(basemaps[name]))||'Topographic',
   overlays:Object.keys(overlayChoices).filter(name=>hasLayer(overlayChoices[name])),
   orientation:orientation.getMode(),
+  openingLocation:get('openingMapLocation').value,
+  avoidRoads:get('avoidRoads').checked,
   zoom:map.getZoom(),
   scout:Object.fromEntries(fields.map(id=>[id,get(id).value]))
  });
@@ -1188,6 +1248,8 @@ function initializeSettings(){
   for(const [name,layer] of Object.entries(basemaps))setLayer(layer,name===base);
   for(const [name,layer] of Object.entries(overlayChoices))setLayer(layer,overlays.has(name));
   orientation.setMode(prefs.orientation==='north'?'north':'heading');
+  get('openingMapLocation').value=prefs.openingLocation==='last'?'last':'gps';
+  get('avoidRoads').checked=prefs.avoidRoads!==false;
   const zoom=Number.isInteger(prefs.zoom)&&prefs.zoom>=map.getMinZoom()&&prefs.zoom<=map.getMaxZoom()?prefs.zoom:defaults.zoom;
   map.setZoom(zoom,{animate:false});
   for(const id of fields){
@@ -1248,5 +1310,29 @@ keystoneFieldLayout.initializeMobile({
  isExploring:()=>exploreMode,
  getDrawing:()=>drawing,
  getScoutStatus:()=>({hasArea:areaChosen,hasStart:Boolean(startPoint),hasResults:Boolean(activeScan)}),
+});
+map.invalidateSize({pan:false});
+gps.openAtLocation(document.getElementById('openingMapLocation').value);
+keystoneFieldLocation.initialize({map,L,gps,
+ onScout(point){
+  if(btn.disabled||!inScoutingRegion(point.lat,point.lng)){
+   document.getElementById('locationStatus').textContent='Choose a Pennsylvania-area location when Scout is idle.';
+   return false;
+  }
+  window.setHuntMode('Map');
+  measuring=false;
+  document.getElementById('measureTool').textContent='Measure';
+  map.fire('click',{latlng:point});
+  if(!keystoneFieldLayout.isMobile())window.setHuntMode('Scout');
+  return true;
+ },
+ onStart(point){
+  if(btn.disabled||!inScoutingRegion(point.lat,point.lng)){
+   document.getElementById('locationStatus').textContent='Choose a Pennsylvania-area location when Scout is idle.';
+   return false;
+  }
+  setStart(point);
+  return true;
+ },
 });
 </script></html>
