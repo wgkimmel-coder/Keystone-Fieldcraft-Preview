@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="c9b362d6cb9f2d85ec84"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=c9b362d6cb9f2d85ec84"><link rel="stylesheet" href="assets/leaflet.css?v=c9b362d6cb9f2d85ec84"><script src="assets/leaflet.js?v=c9b362d6cb9f2d85ec84"></script><script src="vendor/leaflet-rotate.js?v=c9b362d6cb9f2d85ec84"></script><script src="assets/proj4.js?v=c9b362d6cb9f2d85ec84"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="5c362d2a9e23b703db2d"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=5c362d2a9e23b703db2d"><link rel="stylesheet" href="assets/leaflet.css?v=5c362d2a9e23b703db2d"><script src="assets/leaflet.js?v=5c362d2a9e23b703db2d"></script><script src="vendor/leaflet-rotate.js?v=5c362d2a9e23b703db2d"></script><script src="assets/proj4.js?v=5c362d2a9e23b703db2d"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -228,7 +228,7 @@
  <p id="settingsStatus" role="status"></p>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=c9b362d6cb9f2d85ec84"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+<script src="assets/geotiff.js?v=5c362d2a9e23b703db2d"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
 <form method="dialog"><button type="submit" aria-label="Close field guide">Close</button></form>
 <h2 id="fieldGuideTitle">Field guide</h2>
 <label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Campcraft</option><option value="edibles">Wild edibles</option><option value="mushrooms">Mushrooms</option><option value="regulations">PA Regulations</option></select>
@@ -266,7 +266,7 @@
  <article id="guideRuleBody" aria-live="polite"></article>
 </section>
 </dialog>
-<script src="field-bigfoot.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-layout.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-offline.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-records.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-plants.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-mushrooms.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-guide.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-calls.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-gps.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-location.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-orientation.js?v=c9b362d6cb9f2d85ec84"></script><script src="scouting-geometry.js?v=c9b362d6cb9f2d85ec84"></script><script src="whitetail-scouting.js?v=c9b362d6cb9f2d85ec84"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-bigfoot.js?v=5c362d2a9e23b703db2d"></script><script src="field-layout.js?v=5c362d2a9e23b703db2d"></script><script src="field-offline.js?v=5c362d2a9e23b703db2d"></script><script src="field-records.js?v=5c362d2a9e23b703db2d"></script><script src="field-plants.js?v=5c362d2a9e23b703db2d"></script><script src="field-mushrooms.js?v=5c362d2a9e23b703db2d"></script><script src="field-guide.js?v=5c362d2a9e23b703db2d"></script><script src="field-calls.js?v=5c362d2a9e23b703db2d"></script><script src="field-gps.js?v=5c362d2a9e23b703db2d"></script><script src="field-location.js?v=5c362d2a9e23b703db2d"></script><script src="field-orientation.js?v=5c362d2a9e23b703db2d"></script><script src="scouting-geometry.js?v=5c362d2a9e23b703db2d"></script><script src="whitetail-scouting.js?v=5c362d2a9e23b703db2d"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
  if(![east,north,radius,spacing].every(Number.isFinite)||radius<=0||radius>1000||spacing<5||spacing>30)throw Error('Invalid grid bounds');
@@ -642,20 +642,31 @@ async function scanLand(result,mode,signal){
  const bounds=[Math.min(...lngs),Math.min(...lats),Math.max(...lngs),Math.max(...lats)];
  const area=mode==='sgl'?'Game Lands':mode==='forest'?'State Forest':'Public land';
  const online=navigator.onLine;
- async function read(key){
-  if(online)return readPublicBoundaries(key,bounds,signal);
-  const snapshot=await offline?.findBoundaries(key,bounds);
-  if(!snapshot)throw Error('Missing coverage');
-  return snapshot.features;
+ async function read(key,needed){
+  if(!needed)return ()=>[];
+  if(online){
+   const features=await readPublicBoundaries(key,bounds,signal);
+   return ()=>features;
+  }
+  const snapshots=await offline?.findBoundaries(key,bounds);
+  if(!snapshots?.length)throw Error('Missing coverage');
+  // A feature may extend beyond the query that returned it. Use the newest response
+  // covering the candidate, including successful empty responses.
+  return (lat,lon)=>snapshots.find(({bounds:[w,s,e,n]})=>
+   lon>=w&&lon<=e&&lat>=s&&lat<=n)?.features||[];
  }
  try{
-  const [gameLands,forestRecords]=await Promise.all([
-   mode==='forest'?[]:read('sgl'),mode==='sgl'?[]:read('forest'),
+  const [gameLandsAt,forestAt]=await Promise.all([
+   read('sgl',mode!=='forest'),read('forest',mode!=='sgl'),
   ]);
   signal.throwIfAborted();
-  const publicPolygons=gameLands.concat(forestRecords.filter(f=>f.properties.SubType===1));
-  const inholdings=forestRecords.filter(f=>f.properties.SubType===4);
-  return (lat,lon)=>landContains(publicPolygons,lat,lon)&&!landContains(inholdings,lat,lon);
+  return (lat,lon)=>{
+   const forest=forestAt(lat,lon);
+   const inholdings=forest.filter(f=>f.properties.SubType===4);
+   if(landContains(inholdings,lat,lon))return false;
+   return landContains(gameLandsAt(lat,lon),lat,lon)||
+    landContains(forest.filter(f=>f.properties.SubType===1),lat,lon);
+  };
  }catch{
   signal.throwIfAborted();
   if(!online)throw Error(area+' boundaries do not cover this offline scouting area. Download boundaries for the full area while online. No public-land recommendations issued.');

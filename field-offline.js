@@ -17,7 +17,40 @@
   const accessCredit='Pennsylvania Game Commission via PASDA (downloaded)';
   const trailCredit='Pennsylvania DCNR (downloaded)';
   const roadCredit='PennDOT, PGC, DCNR, USFS (downloaded roads)';
-  const covers=(outer,inner)=>outer[0]<=inner[0]&&outer[1]<=inner[1]&&outer[2]>=inner[2]&&outer[3]>=inner[3];
+  function validBounds(bounds){
+    return Array.isArray(bounds)&&bounds.length===4&&bounds.every(Number.isFinite)&&
+      bounds[0]<bounds[2]&&bounds[1]<bounds[3];
+  }
+
+  function coveringSnapshots(snapshots,requested){
+    if(!validBounds(requested))return [];
+    const [west,south,east,north]=requested;
+    const intersecting=snapshots.filter(({bounds:b})=>validBounds(b)&&
+      b[0]<east&&b[2]>west&&b[1]<north&&b[3]>south);
+    const edges=[west,...new Set(intersecting.flatMap(({bounds:b})=>
+      [b[0],b[2]].filter(x=>x>west&&x<east))),east].sort((a,b)=>a-b);
+    // Between successive vertical edges the set of covering rectangles is constant.
+    for(let i=1;i<edges.length;i++){
+      const intervals=intersecting.map(({bounds})=>bounds)
+        .filter(b=>b[0]<=edges[i-1]&&b[2]>=edges[i]).sort((a,b)=>a[1]-b[1]);
+      let covered=south;
+      for(const b of intervals){
+        if(b[1]>covered)break;
+        covered=Math.max(covered,b[3]);
+        if(covered>=north)break;
+      }
+      if(covered<north)return [];
+    }
+    return intersecting;
+  }
+
+  function newestSnapshots(maps,read,field){
+    return maps.flatMap(area=>{
+      const snapshot=read(area);
+      return snapshot&&Array.isArray(snapshot[field])?[{snapshot,created:area.created||0}]:[];
+    }).sort((a,b)=>String(b.snapshot.downloadedAt||'').localeCompare(String(a.snapshot.downloadedAt||''))||
+      (b.snapshot.capturedAt||b.created)-(a.snapshot.capturedAt||a.created)).map(entry=>entry.snapshot);
+  }
 
   async function boundedJson(response,limit){
     if(!response.ok||!response.body)throw Error('Map data unavailable');
@@ -444,7 +477,8 @@
             const features=await captureBoundaries(key,requested,signal,boundaryLimit);
             const bytes=new Blob([JSON.stringify(features)]).size;
             if(bytes>boundaryLimit)throw Error('Boundaries exceed the area storage limit.');
-            boundaries[key]={features,bytes,bounds:requested,downloadedAt:new Date().toISOString().slice(0,10)};
+            const captured=new Date();
+            boundaries[key]={features,bytes,bounds:requested,capturedAt:+captured,downloadedAt:captured.toISOString().slice(0,10)};
           }catch{signal.throwIfAborted()}
         }
         const access={...previous?.access};
@@ -457,7 +491,8 @@
             const data=componentTypes[key].line?{lines:clipLines(L,boundsFor(coverage),features)}:{features};
             const bytes=new Blob([JSON.stringify(data)]).size;
             if(bytes>accessLimit)throw Error('Access data exceed the area storage limit.');
-            access[key]={...data,bytes,bounds:requested,downloadedAt:new Date().toISOString().slice(0,10)};
+            const captured=new Date();
+            access[key]={...data,bytes,bounds:requested,capturedAt:+captured,downloadedAt:captured.toISOString().slice(0,10)};
           }catch{signal.throwIfAborted()}
         }
         signal.throwIfAborted();
@@ -503,19 +538,26 @@
       },
       async findBoundaries(key,requested){
         const maps=await store(await db(),'readonly',os=>os.getAll());
-        return maps.map(area=>area.boundaries?.[key]).filter(snapshot=>snapshot&&covers(snapshot.bounds,requested))
-          .sort((a,b)=>b.downloadedAt.localeCompare(a.downloadedAt))[0];
+        return coveringSnapshots(newestSnapshots(maps,area=>area.boundaries?.[key],'features'),requested);
       },
       async findRoads(requested){
         const maps=await store(await db(),'readonly',os=>os.getAll());
-        maps.sort((a,b)=>b.created-a.created);
-        const lines=[],missing=[];
+        const lines=[],missing=[],seen=new Set();
         for(const [key,[,,label]] of roads){
-          const snapshots=maps.map(area=>area.access?.[key])
-            .filter(item=>item&&Array.isArray(item.lines)&&Array.isArray(item.bounds)&&covers(item.bounds,requested))
-            .sort((a,b)=>b.downloadedAt.localeCompare(a.downloadedAt));
-          if(snapshots.length)lines.push(...snapshots[0].lines);
-          else missing.push(label);
+          const snapshots=newestSnapshots(maps,area=>area.access?.[key],'lines');
+          // Use the newest snapshot alone when it already covers the request.
+          const covering=coveringSnapshots(snapshots.slice(0,1),requested).length?
+            snapshots.slice(0,1):coveringSnapshots(snapshots,requested);
+          if(!covering.length)missing.push(label);
+          for(const snapshot of covering){
+            for(const line of snapshot.lines){
+              const forward=JSON.stringify(line),reverse=JSON.stringify(line.slice().reverse());
+              const signature=forward<reverse?forward:reverse;
+              if(seen.has(signature))continue;
+              seen.add(signature);
+              lines.push(line);
+            }
+          }
         }
         return {lines,missing};
       },
@@ -530,5 +572,5 @@
       setStartupZoom:zoom=>{startupZoom=zoom},
     };
   }
-  root.keystoneOffline={initialize,elevationCoverage,boundedJson};
+  root.keystoneOffline={initialize,elevationCoverage,boundedJson,coveringSnapshots};
 })(globalThis);
