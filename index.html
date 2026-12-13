@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="a9551962082778c8855a"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=a9551962082778c8855a"><link rel="stylesheet" href="assets/leaflet.css?v=a9551962082778c8855a"><script src="assets/leaflet.js?v=a9551962082778c8855a"></script><script src="vendor/leaflet-rotate.js?v=a9551962082778c8855a"></script><script src="assets/proj4.js?v=a9551962082778c8855a"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="86894f05f4b8842e5f84"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=86894f05f4b8842e5f84"><link rel="stylesheet" href="assets/leaflet.css?v=86894f05f4b8842e5f84"><script src="assets/leaflet.js?v=86894f05f4b8842e5f84"></script><script src="vendor/leaflet-rotate.js?v=86894f05f4b8842e5f84"></script><script src="assets/proj4.js?v=86894f05f4b8842e5f84"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -174,6 +174,8 @@
  <label><input type="checkbox" id="offlineElevation"> Include 10 m scouting elevation (2 km area, about 175 KiB)</label>
  <label><input type="checkbox" id="offlineHydrography"> Include USGS mapped waterways (up to 512 KiB)</label>
  <label><input type="checkbox" id="offlineBoundaries"> Include State Game Lands and State Forest boundaries (up to 4 MiB)</label>
+ <label><input type="checkbox" id="offlineAccess"> Include PGC parking and gates (up to 512 KiB)</label>
+ <label><input type="checkbox" id="offlineTrails"> Include PGC and DCNR trails (up to 512 KiB)</label>
  <p>Boundaries stay on this device. Open a downloaded area to check its coverage. Boundary screening does not establish legal hunting access.</p>
  <p>Downloaded waterways illustrate mapped coverage. Check water conditions on site.</p>
  <p id="offlineEstimate"></p>
@@ -224,7 +226,7 @@
  <p id="settingsStatus" role="status"></p>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=a9551962082778c8855a"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+<script src="assets/geotiff.js?v=86894f05f4b8842e5f84"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
 <form method="dialog"><button type="submit" aria-label="Close field guide">Close</button></form>
 <h2 id="fieldGuideTitle">Field guide</h2>
 <label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Campcraft</option><option value="edibles">Wild edibles</option><option value="mushrooms">Mushrooms</option><option value="regulations">PA Regulations</option></select>
@@ -262,7 +264,7 @@
  <article id="guideRuleBody" aria-live="polite"></article>
 </section>
 </dialog>
-<script src="field-bigfoot.js?v=a9551962082778c8855a"></script><script src="field-layout.js?v=a9551962082778c8855a"></script><script src="field-offline.js?v=a9551962082778c8855a"></script><script src="field-records.js?v=a9551962082778c8855a"></script><script src="field-plants.js?v=a9551962082778c8855a"></script><script src="field-mushrooms.js?v=a9551962082778c8855a"></script><script src="field-guide.js?v=a9551962082778c8855a"></script><script src="field-calls.js?v=a9551962082778c8855a"></script><script src="field-gps.js?v=a9551962082778c8855a"></script><script src="field-location.js?v=a9551962082778c8855a"></script><script src="field-orientation.js?v=a9551962082778c8855a"></script><script src="scouting-geometry.js?v=a9551962082778c8855a"></script><script src="whitetail-scouting.js?v=a9551962082778c8855a"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-bigfoot.js?v=86894f05f4b8842e5f84"></script><script src="field-layout.js?v=86894f05f4b8842e5f84"></script><script src="field-offline.js?v=86894f05f4b8842e5f84"></script><script src="field-records.js?v=86894f05f4b8842e5f84"></script><script src="field-plants.js?v=86894f05f4b8842e5f84"></script><script src="field-mushrooms.js?v=86894f05f4b8842e5f84"></script><script src="field-guide.js?v=86894f05f4b8842e5f84"></script><script src="field-calls.js?v=86894f05f4b8842e5f84"></script><script src="field-gps.js?v=86894f05f4b8842e5f84"></script><script src="field-location.js?v=86894f05f4b8842e5f84"></script><script src="field-orientation.js?v=86894f05f4b8842e5f84"></script><script src="scouting-geometry.js?v=86894f05f4b8842e5f84"></script><script src="whitetail-scouting.js?v=86894f05f4b8842e5f84"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
  if(![east,north,radius,spacing].every(Number.isFinite)||radius<=0||radius>1000||spacing<5||spacing>30)throw Error('Invalid grid bounds');
@@ -1367,6 +1369,32 @@ const gps=keystoneFieldGps.initialize({map,L,onChange:state=>{orientation.update
 document.getElementById('guideStop').onclick=stopGuide;
 const offline=keystoneOffline.initialize({map,L,gps,navigate:(name,point)=>startGuide(point,name),
  captureBoundaries:readPublicBoundaries,
+ async captureAccess(key,bounds,signal,maxBytes){
+  const query=arcQuery(bounds);
+  const options={
+   parking:[pasdaPgc,9,'SGL'],
+   gates:[pasdaPgc,12,'SGL'],
+   gameTrails:[pasdaPgc,13,'TRAIL_TYPE'],
+   forestTrails:[stateForestSource,2,'UPDATE_'],
+  };
+  const [root,id,fields]=options[key];
+  const line=key==='gameTrails'||key==='forestTrails';
+  query.set('outFields',fields);
+  const validPoint=point=>Array.isArray(point)&&Number.isFinite(point[0])&&Math.abs(point[0])<=180&&
+   Number.isFinite(point[1])&&Math.abs(point[1])<=90;
+  const validLine=points=>Array.isArray(points)&&points.length>=2&&points.every(validPoint);
+  const features=await queryLayers([[root,[id]]],query,signal,feature=>{
+   if(feature.type!=='Feature')return false;
+   const {type,coordinates}=feature.geometry||{};
+   if(!line)return type==='Point'&&validPoint(coordinates);
+   if(type==='LineString')return validLine(coordinates);
+   return type==='MultiLineString'&&Array.isArray(coordinates)&&coordinates.length>0&&coordinates.every(validLine);
+  },maxBytes);
+  if(line)return features;
+  const [west,south,east,north]=bounds;
+  return features.filter(({geometry:{coordinates:[lon,lat]}})=>lon>=west&&lon<=east&&lat>=south&&lat<=north);
+ },
+
  async captureElevation(point,signal){
   const [east,north]=proj4('EPSG:4326',projection,[point.lng,point.lat]);
   const {bbox,spacing,n,grid}=await loadElevation({east:Math.round(east/10)*10,north:Math.round(north/10)*10,radius:1000},decodeScoutElevation,
@@ -1387,7 +1415,7 @@ function initializeSettings(){
  }
  const fields=['radius','whitetailSeason','whitetailLandscape','accessFilter','accessPreference','landMode','maxDistance','filter'];
  const downloadFields=['offlineRadius','offlineQuality'];
- const downloadChecks=['offlineElevation','offlineHydrography','offlineBoundaries'];
+ const downloadChecks=['offlineElevation','offlineHydrography','offlineBoundaries','offlineAccess','offlineTrails'];
  const current=()=>({
   version:1,
   basemap:Object.keys(basemaps).find(name=>hasLayer(basemaps[name]))||'Topographic',
