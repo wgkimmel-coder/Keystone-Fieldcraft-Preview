@@ -155,18 +155,18 @@
   return relief+(candidate.terrain?.broadSupport ? .6 : 0)+(candidate.form ? .2 : 0);
  }
  const roadSources=[
- ['https://mapservices.pasda.psu.edu/server/rest/services/pasda/PennDOT/MapServer',3,'PennDOT local roads'],
- ['https://mapservices.pasda.psu.edu/server/rest/services/pasda/PennDOT/MapServer',4,'PennDOT state roads'],
- ['https://mapservices.pasda.psu.edu/server/rest/services/pasda/PennsylvaniaGameCommission/MapServer',8,'PGC Game Lands roads'],
- ['https://www.gis.dcnr.pa.gov/agsprod/rest/services/BOF/HuntStateForest/MapServer',9,'DCNR seasonal roads'],
- ['https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer',1,'USFS motor vehicle roads'],
+ ['https://mapservices.pasda.psu.edu/server/rest/services/pasda/PennDOT/MapServer',3,'PennDOT local roads','road-local'],
+ ['https://mapservices.pasda.psu.edu/server/rest/services/pasda/PennDOT/MapServer',4,'PennDOT state roads','road-state'],
+ ['https://mapservices.pasda.psu.edu/server/rest/services/pasda/PennsylvaniaGameCommission/MapServer',8,'PGC Game Lands roads','road-pgc'],
+ ['https://www.gis.dcnr.pa.gov/agsprod/rest/services/BOF/HuntStateForest/MapServer',9,'DCNR seasonal roads','road-dcnr'],
+ ['https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer',1,'USFS motor vehicle roads','road-usfs'],
 ];
- function screenRoads(candidate,coordinate,lines){
+ function screenRoads(candidate,coordinate,lines,buffer=25){
   const distance=nearest(coordinate,lines)?.distance;
   if(distance===undefined)return true;
-  if(distance<=25)return false;
+  if(distance<=buffer)return false;
   candidate.roadDistance=distance;
-  candidate.roadRankStrength=candidate.strength*(.75+.25*Math.min(1,(distance-25)/75));
+  candidate.roadRankStrength=candidate.strength*(.75+.25*Math.min(1,(distance-buffer)/75));
   return true;
  }
  root.keystoneWhitetail={profile,nearest,windHint,terrainLink,terrainAlternatives,potential,roadSources,screenRoads};
