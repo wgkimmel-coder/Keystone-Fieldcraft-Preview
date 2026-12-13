@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="52c01a9fc7608a138263"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=52c01a9fc7608a138263"><link rel="stylesheet" href="assets/leaflet.css?v=52c01a9fc7608a138263"><script src="assets/leaflet.js?v=52c01a9fc7608a138263"></script><script src="vendor/leaflet-rotate.js?v=52c01a9fc7608a138263"></script><script src="assets/proj4.js?v=52c01a9fc7608a138263"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="c9b362d6cb9f2d85ec84"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=c9b362d6cb9f2d85ec84"><link rel="stylesheet" href="assets/leaflet.css?v=c9b362d6cb9f2d85ec84"><script src="assets/leaflet.js?v=c9b362d6cb9f2d85ec84"></script><script src="vendor/leaflet-rotate.js?v=c9b362d6cb9f2d85ec84"></script><script src="assets/proj4.js?v=c9b362d6cb9f2d85ec84"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -228,7 +228,7 @@
  <p id="settingsStatus" role="status"></p>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=52c01a9fc7608a138263"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+<script src="assets/geotiff.js?v=c9b362d6cb9f2d85ec84"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
 <form method="dialog"><button type="submit" aria-label="Close field guide">Close</button></form>
 <h2 id="fieldGuideTitle">Field guide</h2>
 <label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Campcraft</option><option value="edibles">Wild edibles</option><option value="mushrooms">Mushrooms</option><option value="regulations">PA Regulations</option></select>
@@ -266,7 +266,7 @@
  <article id="guideRuleBody" aria-live="polite"></article>
 </section>
 </dialog>
-<script src="field-bigfoot.js?v=52c01a9fc7608a138263"></script><script src="field-layout.js?v=52c01a9fc7608a138263"></script><script src="field-offline.js?v=52c01a9fc7608a138263"></script><script src="field-records.js?v=52c01a9fc7608a138263"></script><script src="field-plants.js?v=52c01a9fc7608a138263"></script><script src="field-mushrooms.js?v=52c01a9fc7608a138263"></script><script src="field-guide.js?v=52c01a9fc7608a138263"></script><script src="field-calls.js?v=52c01a9fc7608a138263"></script><script src="field-gps.js?v=52c01a9fc7608a138263"></script><script src="field-location.js?v=52c01a9fc7608a138263"></script><script src="field-orientation.js?v=52c01a9fc7608a138263"></script><script src="scouting-geometry.js?v=52c01a9fc7608a138263"></script><script src="whitetail-scouting.js?v=52c01a9fc7608a138263"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-bigfoot.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-layout.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-offline.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-records.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-plants.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-mushrooms.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-guide.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-calls.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-gps.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-location.js?v=c9b362d6cb9f2d85ec84"></script><script src="field-orientation.js?v=c9b362d6cb9f2d85ec84"></script><script src="scouting-geometry.js?v=c9b362d6cb9f2d85ec84"></script><script src="whitetail-scouting.js?v=c9b362d6cb9f2d85ec84"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
  if(![east,north,radius,spacing].every(Number.isFinite)||radius<=0||radius>1000||spacing<5||spacing>30)throw Error('Invalid grid bounds');
@@ -869,7 +869,14 @@ function featureLabel(properties,kind){
  return kind==='wmu'?(/^WMU/i.test(value)?value:'WMU '+value):(/^(SGL|STATE GAME)/i.test(value)?value:'SGL '+value);
 }
 
-let wmuLookup;
+let wmuLookup,lastWMU='';
+const validWMU=value=>typeof value==='string'&&/^WMU [1-5][A-Z](?: \/ WMU [1-5][A-Z]){0,4}$/.test(value);
+function restoreWMU(value){
+ wmuLookup?.abort();
+ wmuLookup=null;
+ lastWMU=validWMU(value)?value:'';
+ document.getElementById('currentWMU').textContent=lastWMU?'Last saved: '+lastWMU:'WMU: tap map or GPS';
+}
 async function identifyWMU(ll,source){
  wmuLookup?.abort();
  const request=wmuLookup=new AbortController(),el=document.getElementById('currentWMU');
@@ -877,8 +884,13 @@ async function identifyWMU(ll,source){
  try{
   const features=await queryLayers(wmuSources,arcQuery([ll.lng,ll.lat],'esriGeometryPoint',false),request.signal);
   const names=[...new Set(features.map(f=>featureLabel(f.properties,'wmu')).filter(Boolean))];
-  if(request===wmuLookup)el.textContent=source+': '+(names.join(' / ')||'WMU not identified');
- }catch{if(request===wmuLookup)el.textContent=source+': WMU unavailable'}
+  if(request!==wmuLookup)return;
+  const found=names.join(' / ');
+  if(validWMU(found))lastWMU=found;
+  el.textContent=source+': '+(found||'WMU not identified');
+ }catch{
+  if(request===wmuLookup)el.textContent=source+': WMU unavailable'+(lastWMU?' · Last identified: '+lastWMU:'');
+ }
 }
 
 function arcgisTiles(root,attribution){
@@ -1194,7 +1206,7 @@ sightingArchive.rel='noopener noreferrer';
 sightingArchive.textContent='Pennsylvania Bigfoot reports ↗';
 reportedSightings.append(sightingArchive,' · External archive of unverified reports');
 layersMenu.append(reportedSightings);
-keystoneBigfoot.initialize(map,L,layersMenu);
+const bigfoot=keystoneBigfoot.initialize(map,L,layersMenu);
 layersButton.setAttribute('aria-controls',layersMenu.id);
 function showLayers(open){
  layersMenu.hidden=!open;
@@ -1442,7 +1454,7 @@ function initializeSettings(){
   else if(enabled)map.addLayer(layer);
   else map.removeLayer(layer);
  }
- const fields=['radius','whitetailSeason','whitetailLandscape','accessFilter','accessPreference','landMode','maxDistance','filter','roadBuffer'];
+ const fields=['radius','whitetailSeason','whitetailLandscape','accessFilter','accessPreference','landMode','maxDistance','filter','roadBuffer','guideWMU'];
  const downloadFields=['offlineRadius','offlineQuality'];
  const downloadChecks=['offlineElevation','offlineHydrography','offlineBoundaries','offlineAccess','offlineTrails','offlineRoads'];
  const current=()=>({
@@ -1452,6 +1464,9 @@ function initializeSettings(){
   orientation:orientation.getMode(),
   openingLocation:get('openingMapLocation').value,
   avoidRoads:get('avoidRoads').checked,
+  gps:gps.preferences(),
+  showBigfoot:bigfoot?.selected()??false,
+  lastWMU,
   zoom:map.getZoom(),
   scout:Object.fromEntries(fields.map(id=>[id,get(id).value])),
   downloads:Object.fromEntries([
@@ -1470,6 +1485,9 @@ function initializeSettings(){
   orientation.setMode(prefs.orientation==='north'?'north':'heading');
   get('openingMapLocation').value=prefs.openingLocation==='last'?'last':'gps';
   get('avoidRoads').checked=prefs.avoidRoads!==false;
+  gps.applyPreferences(prefs.gps);
+  bigfoot?.restore(prefs.showBigfoot);
+  restoreWMU(prefs.lastWMU);
   const zoom=Number.isInteger(prefs.zoom)&&prefs.zoom>=map.getMinZoom()&&prefs.zoom<=map.getMaxZoom()?prefs.zoom:defaults.zoom;
   map.setZoom(zoom,{animate:false});
   function applyOptions(ids,values,fallback){
