@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="424a003d283127545e1e"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=424a003d283127545e1e"><link rel="stylesheet" href="assets/leaflet.css?v=424a003d283127545e1e"><script src="assets/leaflet.js?v=424a003d283127545e1e"></script><script src="vendor/leaflet-rotate.js?v=424a003d283127545e1e"></script><script src="assets/proj4.js?v=424a003d283127545e1e"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="37c2489120a0584e6d91"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=37c2489120a0584e6d91"><link rel="stylesheet" href="assets/leaflet.css?v=37c2489120a0584e6d91"><script src="assets/leaflet.js?v=37c2489120a0584e6d91"></script><script src="vendor/leaflet-rotate.js?v=37c2489120a0584e6d91"></script><script src="assets/proj4.js?v=37c2489120a0584e6d91"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -205,7 +205,7 @@
  <p id="settingsStatus" role="status"></p>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=424a003d283127545e1e"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+<script src="assets/geotiff.js?v=37c2489120a0584e6d91"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
 <form method="dialog"><button type="submit" aria-label="Close field guide">Close</button></form>
 <h2 id="fieldGuideTitle">Field guide</h2>
 <label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Bushcraft</option><option value="regulations">PA Regulations</option></select>
@@ -246,7 +246,7 @@
  <article id="guideRuleBody" aria-live="polite"></article>
 </section>
 </dialog>
-<script src="field-layout.js?v=424a003d283127545e1e"></script><script src="field-offline.js?v=424a003d283127545e1e"></script><script src="field-records.js?v=424a003d283127545e1e"></script><script src="field-plants.js?v=424a003d283127545e1e"></script><script src="field-mushrooms.js?v=424a003d283127545e1e"></script><script src="field-guide.js?v=424a003d283127545e1e"></script><script src="field-gps.js?v=424a003d283127545e1e"></script><script src="field-location.js?v=424a003d283127545e1e"></script><script src="field-orientation.js?v=424a003d283127545e1e"></script><script src="scouting-geometry.js?v=424a003d283127545e1e"></script><script src="whitetail-scouting.js?v=424a003d283127545e1e"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-layout.js?v=37c2489120a0584e6d91"></script><script src="field-offline.js?v=37c2489120a0584e6d91"></script><script src="field-records.js?v=37c2489120a0584e6d91"></script><script src="field-plants.js?v=37c2489120a0584e6d91"></script><script src="field-mushrooms.js?v=37c2489120a0584e6d91"></script><script src="field-guide.js?v=37c2489120a0584e6d91"></script><script src="field-gps.js?v=37c2489120a0584e6d91"></script><script src="field-location.js?v=37c2489120a0584e6d91"></script><script src="field-orientation.js?v=37c2489120a0584e6d91"></script><script src="scouting-geometry.js?v=37c2489120a0584e6d91"></script><script src="whitetail-scouting.js?v=37c2489120a0584e6d91"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
  if(![east,north,radius,spacing].every(Number.isFinite)||radius<=0||radius>1000||spacing<5||spacing>30)throw Error('Invalid grid bounds');
@@ -308,6 +308,20 @@ function detectFeatures(grid,spacing=10,trace){
  }
  const bestProfile=(profiles,key)=>profiles.reduce((best,p)=>p[key]>best[key]?p:best);
  const crossing=(high,low)=>Math.abs(Math.sin(high.angle-low.angle))>=.7;
+ function extendedSaddleStrength(x,y,z){
+  // Sample ridge shoulders at 80 m and the opposite hollows at 120 m.
+  // The existing inner and outer shoulder checks still apply on both arms.
+  const rise=80/spacing,drop=120/spacing;
+  if(x<drop||y<drop||x+drop>width-1||y+drop>height-1)return 0;
+  const shoulders=profilesAt(x,y,z,rise).filter(profile=>profile.high>=2);
+  if(!shoulders.length)return 0;
+  const hollows=profilesAt(x,y,z,drop).filter(profile=>profile.low>=2);
+  let strength=0;
+  for(const high of shoulders)for(const low of hollows){
+   if(crossing(high,low))strength=Math.max(strength,Math.min(high.high,low.low));
+  }
+  return strength;
+ }
  const meanRelative=(profiles,inner=false)=>-profiles.reduce((sum,p)=>sum+(inner?p.innerA+p.innerB:p.a+p.b),0)/16;
  function benchStrength({a,b,innerA,innerB}){
   if(a*b>=0||Math.max(Math.abs(innerA),Math.abs(innerB))>terrainProfileMeters*.06)return 0;
@@ -356,10 +370,12 @@ function detectFeatures(grid,spacing=10,trace){
   const shelfLengths=bench?.strength>=7?shelfSpan(x,y,bench.angle):null;
   const isBench=shelfLengths?.every(length=>length>=20);
   const type=saddle?'saddle':isBench?'bench':low.low>=5&&low.low>high.high?'ridge':high.high>=5?'drainage':null;
-  if(trace)trace({x,y,grade,elevation:z,type,reason:type?'classified':'no-eligible-profile',
+  const extendedStrength=!saddle&&grade<=25?extendedSaddleStrength(x,y,z):0;
+  if(trace)trace({x,y,grade,elevation:z,type,extendedSaddle:extendedStrength,
+   reason:extendedStrength?'extended-saddle':type?'classified':'no-eligible-profile',
    high:high.high,low:low.low,highAngle:high.angle,lowAngle:low.angle,
    crossing:crossing(high,low),bench:bench?.strength??null,shelfLengths,profiles});
-  if(!type)continue;
+  if(!type&&!extendedStrength)continue;
 
   const outer=radius*2;
   const broad=x>=outer&&y>=outer&&x+outer<=width-1&&y+outer<=height-1?
@@ -387,7 +403,9 @@ function detectFeatures(grid,spacing=10,trace){
    aspect:grade>=1?(Math.atan2(-dx,dy)*180/Math.PI+360)%360:null,
    curvature:(grid[y-1][x]+grid[y+1][x]+grid[y][x-1]+grid[y][x+1]-4*z)/(spacing*spacing),
   };
-  features.push({x,y,type,form,axis,grade,elevation:z,strength,terrain});
+  if(type)features.push({x,y,type,form,axis,grade,elevation:z,strength,terrain});
+  if(extendedStrength)features.push({x,y,type:'saddle',grade,elevation:z,strength:extendedStrength,
+   terrain:{...terrain,benchSpan:null,broadSupport:false}});
  }
  return features;
 }
