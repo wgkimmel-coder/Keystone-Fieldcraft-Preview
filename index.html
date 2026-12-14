@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="98850f6b7f2a913db67d"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=98850f6b7f2a913db67d"><link rel="stylesheet" href="assets/leaflet.css?v=98850f6b7f2a913db67d"><script src="assets/leaflet.js?v=98850f6b7f2a913db67d"></script><script src="vendor/leaflet-rotate.js?v=98850f6b7f2a913db67d"></script><script src="assets/proj4.js?v=98850f6b7f2a913db67d"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="d84d9641bfdb9858f2e9"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=d84d9641bfdb9858f2e9"><link rel="stylesheet" href="assets/leaflet.css?v=d84d9641bfdb9858f2e9"><script src="assets/leaflet.js?v=d84d9641bfdb9858f2e9"></script><script src="vendor/leaflet-rotate.js?v=d84d9641bfdb9858f2e9"></script><script src="assets/proj4.js?v=d84d9641bfdb9858f2e9"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -195,7 +195,7 @@
 </dialog>
 <dialog id="mobileSettingsScreen" class="mobileScreen" aria-labelledby="mobileSettingsTitle">
  <form method="dialog" class="screenReturn"><button>Back to map</button></form><h2 id="mobileSettingsTitle">Settings</h2>
- <p>Save your map, GPS orientation, scouting, download and audio preferences for future sessions.</p>
+ <p>Save your map, GPS, scouting and download preferences for future sessions.</p>
  <label><input type="checkbox" id="avoidRoads" checked> Avoid Roads when mapped coverage is available</label>
  <label>Road exclusion distance <select id="roadBuffer"><option value="25">25 m</option><option value="50">50 m</option><option value="100">100 m</option></select></label>
  <label for="openingMapLocation">Opening map location</label>
@@ -205,7 +205,7 @@
  <p id="settingsStatus" role="status"></p>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=98850f6b7f2a913db67d"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+<script src="assets/geotiff.js?v=d84d9641bfdb9858f2e9"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
 <form method="dialog"><button type="submit" aria-label="Close field guide">Close</button></form>
 <h2 id="fieldGuideTitle">Field guide</h2>
 <label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Bushcraft</option><option value="regulations">PA Regulations</option></select>
@@ -246,7 +246,7 @@
  <article id="guideRuleBody" aria-live="polite"></article>
 </section>
 </dialog>
-<script src="field-layout.js?v=98850f6b7f2a913db67d"></script><script src="field-offline.js?v=98850f6b7f2a913db67d"></script><script src="field-records.js?v=98850f6b7f2a913db67d"></script><script src="field-plants.js?v=98850f6b7f2a913db67d"></script><script src="field-mushrooms.js?v=98850f6b7f2a913db67d"></script><script src="field-guide.js?v=98850f6b7f2a913db67d"></script><script src="field-gps.js?v=98850f6b7f2a913db67d"></script><script src="field-location.js?v=98850f6b7f2a913db67d"></script><script src="field-orientation.js?v=98850f6b7f2a913db67d"></script><script src="scouting-geometry.js?v=98850f6b7f2a913db67d"></script><script src="whitetail-scouting.js?v=98850f6b7f2a913db67d"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-layout.js?v=d84d9641bfdb9858f2e9"></script><script src="field-offline.js?v=d84d9641bfdb9858f2e9"></script><script src="field-records.js?v=d84d9641bfdb9858f2e9"></script><script src="field-plants.js?v=d84d9641bfdb9858f2e9"></script><script src="field-mushrooms.js?v=d84d9641bfdb9858f2e9"></script><script src="field-guide.js?v=d84d9641bfdb9858f2e9"></script><script src="field-gps.js?v=d84d9641bfdb9858f2e9"></script><script src="field-location.js?v=d84d9641bfdb9858f2e9"></script><script src="field-orientation.js?v=d84d9641bfdb9858f2e9"></script><script src="scouting-geometry.js?v=d84d9641bfdb9858f2e9"></script><script src="whitetail-scouting.js?v=d84d9641bfdb9858f2e9"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
  if(![east,north,radius,spacing].every(Number.isFinite)||radius<=0||radius>1000||spacing<5||spacing>30)throw Error('Invalid grid bounds');
@@ -889,14 +889,17 @@ async function identifyWMU(ll,source){
  }
 }
 
-function arcgisTiles(root,attribution){
- const layer=L.tileLayer(root+'/export',{attribution,maxZoom:19});
+function contourTiles(){
+ const source='https://carto.nationalmap.gov/arcgis/services/contours/MapServer/WMSServer';
+ // The USGS WMS uses its own layer IDs and scale ranges.
+ const layer=L.tileLayer(source,{attribution:'USGS National Map',minZoom:8,maxZoom:19});
  layer.getTileUrl=function(tile){
   const bounds=this._tileCoordsToBounds(tile);
   const sw=L.CRS.EPSG3857.project(bounds.getSouthWest()),ne=L.CRS.EPSG3857.project(bounds.getNorthEast());
-  const query=new URLSearchParams({bbox:[sw.x,sw.y,ne.x,ne.y].join(','),bboxSR:3857,imageSR:3857,
-   size:'256,256',format:'png32',transparent:true,f:'image'});
-  return root+'/export?'+query;
+  const layers=tile.z>=14?'11,12,15,16':tile.z>=12?'18,19,20,21':tile.z>=10?'23,24,25,26':'34,35';
+  const query=new URLSearchParams({service:'WMS',request:'GetMap',version:'1.3.0',layers,styles:'',
+   crs:'EPSG:3857',bbox:[sw.x,sw.y,ne.x,ne.y].join(','),width:256,height:256,format:'image/png',transparent:true});
+  return source+'?'+query;
  };
  return layer;
 }
@@ -1048,7 +1051,7 @@ function vectorOverlay(sources,color,label,{minZoom=0,kind,details,where,fields,
 }
 const gameLands=vectorOverlay(sglSources,'#65ff65','State Game Lands',{kind:'sgl'});
 const wmu=vectorOverlay(wmuSources,'#ffcf33','Wildlife Management Units',{kind:'wmu'});
-const usContours=arcgisTiles('https://carto.nationalmap.gov/arcgis/rest/services/contours/MapServer','USGS National Map');
+const usContours=contourTiles();
 const usHydro=L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSHydroCached/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'USGS National Map NHD'});
 const landCover=L.tileLayer.wms('https://www.mrlc.gov/geoserver/mrlc_display/NLCD_2021_Land_Cover_L48/wms',{
  layers:'NLCD_2021_Land_Cover_L48',version:'1.1.1',format:'image/png',transparent:true,
@@ -1181,7 +1184,21 @@ keystoneFieldGuide.initialize(name=>{
  document.querySelector('#fieldNav [data-view=map]').click();
 });
 const basemaps={Topographic:topo,Satellite:satellite,Street:street};
-const layersControl=L.control.layers(basemaps,overlayChoices,{collapsed:false}).addTo(map);
+let offline;
+const FieldLayers=L.Control.Layers.extend({
+ _addItem(entry){
+  const label=L.Control.Layers.prototype._addItem.call(this,entry);
+  if(offline?.showingDownloadedMap())label.querySelector('input').checked=offline.hasOnlineLayer(entry.layer);
+  return label;
+ },
+ _onInputClick(){
+  if(!offline?.showingDownloadedMap())return L.Control.Layers.prototype._onInputClick.call(this);
+  const selections=this._layerControlInputs.map(input=>[this._getLayer(input.layerId).layer,input.checked]);
+  for(const [layer,enabled] of selections)offline.setOnlineLayer(layer,enabled);
+  this._refocusOnMap();
+ },
+});
+const layersControl=new FieldLayers(basemaps,overlayChoices,{collapsed:false}).addTo(map);
 const layersContainer=layersControl.getContainer(),layersMenu=layersContainer.querySelector('.leaflet-control-layers-list');
 const layersButton=document.createElement('button');
 layersButton.type='button';
@@ -1400,7 +1417,7 @@ function updateGuide(state){
 const orientation=keystoneFieldOrientation.initialize({map,bearingTo});
 const gps=keystoneFieldGps.initialize({map,L,onChange:state=>{orientation.update(state);updateGuide(state)},onLookup:ll=>identifyWMU(ll,'GPS location')});
 document.getElementById('guideStop').onclick=stopGuide;
-const offline=keystoneOffline.initialize({map,L,gps,navigate:(name,point)=>startGuide(point,name),
+offline=keystoneOffline.initialize({map,L,gps,refreshLayerControls:()=>{layersControl._update();map.fire('fieldlayerselection')},navigate:(name,point)=>startGuide(point,name),
  captureBoundaries:readPublicBoundaries,
  roadSources:keystoneWhitetail.roadSources,
  captureRoads:readRoadSource,
@@ -1533,7 +1550,7 @@ undoCorner.onclick=()=>{
  drawPoints.pop();
  updateDraftBoundary();
 };
-function cancelDrawing(){if(!drawing)return;drawing=false;undoCorner.hidden=true;drawPoints=[];huntRing=null;huntOutline.setLatLngs([]);document.getElementById('drawArea').textContent='Draw hunt boundary';document.getElementById('clearArea').hidden=true}const drawBtn=document.getElementById('drawArea'),clearBtn=document.getElementById('clearArea');drawBtn.onclick=()=>{if(btn.disabled)return;if(!drawing){gps.suspend();drawing=true;settingStart=false;measuring=false;document.getElementById('measureTool').textContent='Measure';drawPoints=[];huntRing=null;areaChosen=false;clearBtn.hidden=false;huntOutline.setLatLngs([]);drawBtn.textContent='Finish boundary';document.getElementById('selected').textContent='Tap corners around the land you want to hunt.';return}if(drawPoints.length<3){document.getElementById('selected').textContent='Add at least three corners.';return}const coords=drawPoints.map(ll=>proj4('EPSG:4326',projection,[ll.lng,ll.lat])),xs=coords.map(p=>p[0]),ys=coords.map(p=>p[1]),east=(Math.min(...xs)+Math.max(...xs))/2,north=(Math.min(...ys)+Math.max(...ys))/2,radius=Math.max(50,...coords.map(p=>Math.hypot(p[0]-east,p[1]-north)))+10;if(radius>1000){document.getElementById('selected').textContent='Boundary too large. Clear and draw a smaller area (maximum 1 km from center).';clearBtn.hidden=false;return}if(!validHuntRing(coords)){document.getElementById('selected').textContent='Boundary too small or invalid. Clear and redraw.';clearBtn.hidden=false;return}huntRing={coords,radius};center={east,north};identifyWMU(L.latLng(toLL(east,north)),'Boundary center');areaChosen=true;locked=true;drawing=false;undoCorner.hidden=true;drawBtn.textContent='Redraw boundary';clearBtn.hidden=false;selection.setLatLng(toLL(east,north)).addTo(map);markers.clearLayers();boundary.clearLayers();resetList();document.getElementById('selected').textContent=startPoint?'Boundary set. Find hunting spots.':'Boundary set. Tap starting point.';settingStart=!startPoint};clearBtn.onclick=()=>{if(btn.disabled)return;drawing=false;undoCorner.hidden=true;huntRing=null;drawPoints=[];huntOutline.setLatLngs([]);drawBtn.textContent='Draw hunt boundary';clearBtn.hidden=true;areaChosen=false;locked=false;selection.remove();markers.clearLayers();boundary.clearLayers();resetList();document.getElementById('selected').textContent='Tap a new circle center or draw a boundary.'};map.on('popupopen',e=>{if(!btn.disabled&&(drawing||settingStart)){const ll=e.popup.getLatLng();map.closePopup();if(drawing){drawPoints.push(ll);updateDraftBoundary()}else setStart(ll)}});
+function cancelDrawing(){if(!drawing)return;drawing=false;undoCorner.hidden=true;drawPoints=[];huntRing=null;huntOutline.setLatLngs([]);document.getElementById('drawArea').textContent='Draw hunt boundary';document.getElementById('clearArea').hidden=true}const drawBtn=document.getElementById('drawArea'),clearBtn=document.getElementById('clearArea');drawBtn.onclick=()=>{if(btn.disabled)return;if(!drawing){gps.suspend();drawing=true;settingStart=false;measuring=false;document.getElementById('measureTool').textContent='Measure';drawPoints=[];huntRing=null;areaChosen=false;clearBtn.hidden=false;huntOutline.setLatLngs([]);drawBtn.textContent='Finish boundary';document.getElementById('selected').textContent='Tap corners around the land you want to hunt.';return}if(drawPoints.length<3){document.getElementById('selected').textContent='Add at least three corners.';return}const coords=drawPoints.map(ll=>proj4('EPSG:4326',projection,[ll.lng,ll.lat])),xs=coords.map(p=>p[0]),ys=coords.map(p=>p[1]),east=(Math.min(...xs)+Math.max(...xs))/2,north=(Math.min(...ys)+Math.max(...ys))/2,radius=Math.max(50,...coords.map(p=>Math.hypot(p[0]-east,p[1]-north)))+10;if(radius>1000){document.getElementById('selected').textContent='Boundary too large. Clear and draw a smaller area (maximum 1 km from center).';clearBtn.hidden=false;return}if(!validHuntRing(coords)){document.getElementById('selected').textContent='Boundary too small or invalid. Clear and redraw.';clearBtn.hidden=false;return}huntRing={coords,radius};center={east,north};identifyWMU(L.latLng(toLL(east,north)),'Boundary center');areaChosen=true;locked=true;drawing=false;undoCorner.hidden=true;drawBtn.textContent='Redraw boundary';clearBtn.hidden=false;selection.setLatLng(toLL(east,north)).addTo(map);markers.clearLayers();boundary.clearLayers();resetList();document.getElementById('selected').textContent='Boundary set. Find hunting spots.';settingStart=false};clearBtn.onclick=()=>{if(btn.disabled)return;drawing=false;undoCorner.hidden=true;huntRing=null;drawPoints=[];huntOutline.setLatLngs([]);drawBtn.textContent='Draw hunt boundary';clearBtn.hidden=true;areaChosen=false;locked=false;selection.remove();markers.clearLayers();boundary.clearLayers();resetList();document.getElementById('selected').textContent='Tap a new circle center or draw a boundary.'};map.on('popupopen',e=>{if(!btn.disabled&&(drawing||settingStart)){const ll=e.popup.getLatLng();map.closePopup();if(drawing){drawPoints.push(ll);updateDraftBoundary()}else setStart(ll)}});
 const landModePicker=document.getElementById('landMode'),landModeNotice=document.getElementById('scoutLandNotice');
 landModePicker.onchange=()=>{
  const provisional=['forest','public'].includes(landModePicker.value);
