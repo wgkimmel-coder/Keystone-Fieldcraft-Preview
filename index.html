@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="d9ccbad3db0014e919ec"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=d9ccbad3db0014e919ec"><link rel="stylesheet" href="assets/leaflet.css?v=d9ccbad3db0014e919ec"><script src="assets/leaflet.js?v=d9ccbad3db0014e919ec"></script><script src="vendor/leaflet-rotate.js?v=d9ccbad3db0014e919ec"></script><script src="assets/proj4.js?v=d9ccbad3db0014e919ec"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="dffa1458c207ca202c1d"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=dffa1458c207ca202c1d"><link rel="stylesheet" href="assets/leaflet.css?v=dffa1458c207ca202c1d"><script src="assets/leaflet.js?v=dffa1458c207ca202c1d"></script><script src="vendor/leaflet-rotate.js?v=dffa1458c207ca202c1d"></script><script src="assets/proj4.js?v=dffa1458c207ca202c1d"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -205,7 +205,7 @@
  <p id="settingsStatus" role="status"></p>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=d9ccbad3db0014e919ec"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+<script src="assets/geotiff.js?v=dffa1458c207ca202c1d"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
 <form method="dialog"><button type="submit" aria-label="Close field guide">Close</button></form>
 <h2 id="fieldGuideTitle">Field guide</h2>
 <label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Bushcraft</option><option value="regulations">PA Regulations</option></select>
@@ -246,7 +246,7 @@
  <article id="guideRuleBody" aria-live="polite"></article>
 </section>
 </dialog>
-<script src="field-layout.js?v=d9ccbad3db0014e919ec"></script><script src="field-offline.js?v=d9ccbad3db0014e919ec"></script><script src="field-records.js?v=d9ccbad3db0014e919ec"></script><script src="field-plants.js?v=d9ccbad3db0014e919ec"></script><script src="field-mushrooms.js?v=d9ccbad3db0014e919ec"></script><script src="field-guide.js?v=d9ccbad3db0014e919ec"></script><script src="field-gps.js?v=d9ccbad3db0014e919ec"></script><script src="field-location.js?v=d9ccbad3db0014e919ec"></script><script src="field-orientation.js?v=d9ccbad3db0014e919ec"></script><script src="scouting-geometry.js?v=d9ccbad3db0014e919ec"></script><script src="whitetail-scouting.js?v=d9ccbad3db0014e919ec"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-layout.js?v=dffa1458c207ca202c1d"></script><script src="field-offline.js?v=dffa1458c207ca202c1d"></script><script src="field-records.js?v=dffa1458c207ca202c1d"></script><script src="field-plants.js?v=dffa1458c207ca202c1d"></script><script src="field-mushrooms.js?v=dffa1458c207ca202c1d"></script><script src="field-guide.js?v=dffa1458c207ca202c1d"></script><script src="field-gps.js?v=dffa1458c207ca202c1d"></script><script src="field-location.js?v=dffa1458c207ca202c1d"></script><script src="field-orientation.js?v=dffa1458c207ca202c1d"></script><script src="scouting-geometry.js?v=dffa1458c207ca202c1d"></script><script src="whitetail-scouting.js?v=dffa1458c207ca202c1d"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
  if(![east,north,radius,spacing].every(Number.isFinite)||radius<=0||radius>1000||spacing<5||spacing>30)throw Error('Invalid grid bounds');
@@ -510,7 +510,7 @@ function angularDetails(point){
  });
 }
 function showCandidate(p){openCandidate=p;const d=document.getElementById('candidateDetails');d.hidden=false;d.replaceChildren();const [name,behavior,why]=terrainReason(p);const profile=whitetailProfile();for(const [tag,value] of [['strong',name],
- ['p','Potential whitetail use: '+(profile.use||behavior)],['p',why],...([profile.check,profile.landscape].filter(Boolean).map(text=>['p',text])),['p',resultDistance(p)],...(p.terrain?[['p','Measured from the DEM · slope '+p.grade.toFixed(1)+'% · 40 m relative elevation '+p.terrain.tpi40.toFixed(1)+' m'+
+ ['p','Potential whitetail use: '+(profile.use||behavior)],['p',why],...([keystoneWhitetail.terrainFieldCheck(p.type),profile.check,profile.landscape].filter(Boolean).map(text=>['p',text])),['p',resultDistance(p)],...(p.terrain?[['p','Measured from the DEM · slope '+p.grade.toFixed(1)+'% · 40 m relative elevation '+p.terrain.tpi40.toFixed(1)+' m'+
  (p.terrain.tpi80===null?'': ' · 80 m relative elevation '+p.terrain.tpi80.toFixed(1)+' m')]]:[]),
  ...((p.accessContext||[]).map(({label,text})=>['p',label+' · '+text])),
  ...(p.terrain?.benchSpan?[['p','Bench continuity · '+p.terrain.benchSpan+' m of sampled low cross-slope along the shelf.']]:[]),
@@ -816,7 +816,7 @@ function accessHints(candidate,groups,scan){
  hints.push(...(hints[0].alternatives||[]));
  const [parking,,road]=hints;
  if(parking.direct?.difficulty==='Easy'&&road.distance<=120){
-  hints.push({label:'Estimated pressure context',text:'Easy direct terrain near mapped parking and a mapped road may concentrate access. Verify use, gates and hunter activity.'});
+  hints.push({label:'Estimated pressure context',text:'Easy direct terrain near mapped parking and a mapped road may concentrate access. Check entry routes and actual hunter activity at the time you plan to scout.'});
  }else{
   hints.push({label:'Estimated pressure context',text:'Uncertain. Mapped access and direct terrain cannot establish low or high hunter activity.'});
  }
