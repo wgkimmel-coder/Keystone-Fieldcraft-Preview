@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="27113013d14baa842d85" data-scout-retired><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=27113013d14baa842d85"><link rel="stylesheet" href="assets/leaflet.css?v=27113013d14baa842d85"><script src="assets/leaflet.js?v=27113013d14baa842d85"></script><script src="vendor/leaflet-rotate.js?v=27113013d14baa842d85"></script><script src="assets/proj4.js?v=27113013d14baa842d85"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="4a008fde1010360e553d" data-scout-retired><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=4a008fde1010360e553d"><link rel="stylesheet" href="assets/leaflet.css?v=4a008fde1010360e553d"><script src="assets/leaflet.js?v=4a008fde1010360e553d"></script><script src="vendor/leaflet-rotate.js?v=4a008fde1010360e553d"></script><script src="assets/proj4.js?v=4a008fde1010360e553d"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -201,7 +201,7 @@
  <p id="settingsStatus" role="status"></p>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=27113013d14baa842d85"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+<script src="assets/geotiff.js?v=4a008fde1010360e553d"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
 <form method="dialog"><button type="submit" aria-label="Close field guide">Close</button></form>
 <h2 id="fieldGuideTitle">Field guide</h2>
 <label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Bushcraft</option><option value="regulations">PA Regulations</option></select>
@@ -243,7 +243,7 @@
  <details><summary>What’s New</summary><div id="guideRegulationUpdates"></div></details>
 </section>
 </dialog>
-<script src="field-layout.js?v=27113013d14baa842d85"></script><script src="field-offline.js?v=27113013d14baa842d85"></script><script src="field-records.js?v=27113013d14baa842d85"></script><script src="field-plants.js?v=27113013d14baa842d85"></script><script src="field-mushrooms.js?v=27113013d14baa842d85"></script><script src="field-regulation-update.js?v=27113013d14baa842d85"></script><script src="field-guide.js?v=27113013d14baa842d85"></script><script src="field-gps.js?v=27113013d14baa842d85"></script><script src="field-location.js?v=27113013d14baa842d85"></script><script src="field-orientation.js?v=27113013d14baa842d85"></script><script src="scouting-geometry.js?v=27113013d14baa842d85"></script><script src="whitetail-scouting.js?v=27113013d14baa842d85"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-layout.js?v=4a008fde1010360e553d"></script><script src="field-offline.js?v=4a008fde1010360e553d"></script><script src="field-records.js?v=4a008fde1010360e553d"></script><script src="field-plants.js?v=4a008fde1010360e553d"></script><script src="field-mushrooms.js?v=4a008fde1010360e553d"></script><script src="field-regulation-update.js?v=4a008fde1010360e553d"></script><script src="field-guide.js?v=4a008fde1010360e553d"></script><script src="field-gps.js?v=4a008fde1010360e553d"></script><script src="field-location.js?v=4a008fde1010360e553d"></script><script src="field-orientation.js?v=4a008fde1010360e553d"></script><script src="scouting-geometry.js?v=4a008fde1010360e553d"></script><script src="whitetail-scouting.js?v=4a008fde1010360e553d"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const scoutRetired=document.documentElement.hasAttribute('data-scout-retired');
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
