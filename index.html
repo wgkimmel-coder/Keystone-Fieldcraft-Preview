@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="4a008fde1010360e553d" data-scout-retired><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=4a008fde1010360e553d"><link rel="stylesheet" href="assets/leaflet.css?v=4a008fde1010360e553d"><script src="assets/leaflet.js?v=4a008fde1010360e553d"></script><script src="vendor/leaflet-rotate.js?v=4a008fde1010360e553d"></script><script src="assets/proj4.js?v=4a008fde1010360e553d"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="e06cd7e6b45884c852fd" data-scout-retired><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=e06cd7e6b45884c852fd"><link rel="stylesheet" href="assets/leaflet.css?v=e06cd7e6b45884c852fd"><script src="assets/leaflet.js?v=e06cd7e6b45884c852fd"></script><script src="vendor/leaflet-rotate.js?v=e06cd7e6b45884c852fd"></script><script src="assets/proj4.js?v=e06cd7e6b45884c852fd"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -201,49 +201,49 @@
  <p id="settingsStatus" role="status"></p>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=4a008fde1010360e553d"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+<script src="assets/geotiff.js?v=e06cd7e6b45884c852fd"></script><dialog id="fieldGuide" data-guide-version="2" aria-labelledby="fieldGuideTitle">
 <form method="dialog"><button type="submit" aria-label="Close field guide">Close</button></form>
 <h2 id="fieldGuideTitle">Field guide</h2>
-<label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Bushcraft</option><option value="regulations">PA Regulations</option></select>
+<div id="guideToolbar">
+ <input type="search" id="guideSearch" aria-label="Search field guide" placeholder="Search field guide" autocomplete="off">
+ <button type="button" id="guideBack" hidden>Back</button>
+</div>
+<p id="guidePath" hidden></p>
+<h3 id="guidePageTitle" tabindex="-1" hidden></h3>
+<div id="guideFilter"></div>
+<ul id="guideBrowse"></ul>
+<p id="guideNoResults" role="status" hidden>No matching topics.</p>
+<div id="guideReader" hidden></div>
+<div id="guideLibrary" hidden>
+<article id="guideCampBody"></article>
 <section id="guideHunting" aria-label="Hunting and fishing">
-<label for="guideSpecies">Species</label><select id="guideSpecies"></select>
 <p id="guideNote"></p>
 <label for="guideLayer">Map layer</label><select id="guideLayer"></select>
 <button type="button" id="guideMap">Show on map</button>
 <ul id="guideSources" aria-label="Official sources"></ul>
 </section>
-<section id="guideCamp" aria-label="Bushcraft" hidden>
- <label for="guideCampTopic">Topic</label><select id="guideCampTopic"></select>
- <article id="guideCampBody" aria-live="polite"></article>
- <div id="guideFood" hidden>
-  <label for="guideFoodType">Food guide</label><select id="guideFoodType"><option value="edibles">Wild Edibles</option><option value="mushrooms">Mushrooms</option></select>
-<section id="guideEdibles" aria-label="Wild edibles" hidden>
+<section id="guideEdibles" aria-label="Wild edibles">
  <p>Pennsylvania and Appalachian plant reference. Confirm the entire plant with multiple traits and a qualified local expert before eating. A photo or location alone cannot confirm edibility.</p>
  <p>Harvest only where permitted. Leave plants rooted, avoid protected species and contaminated sites, and take only what you can use. For suspected poisoning in the U.S., call <a href="tel:18002221222">Poison Control at 1-800-222-1222</a>. Call <a href="tel:911">911</a> for collapse, seizure, trouble breathing or inability to wake.</p>
- <label for="guidePlant">Plant</label><select id="guidePlant"></select>
  <article id="guidePlantBody" aria-live="polite"></article>
 </section>
-<section id="guideMushrooms" aria-label="Pennsylvania mushroom field guide" hidden>
+<section id="guideMushrooms" aria-label="Pennsylvania mushroom field guide">
  <p><strong>Suspected poisoning?</strong> Call <a href="tel:18002221222">Poison Control at 1-800-222-1222</a> now. Call <a href="tel:911">911</a> for collapse, seizure, trouble breathing or inability to wake. Symptoms can be delayed. <a href="https://www.poison.org/articles/wild-mushroom-warning" target="_blank" rel="noopener noreferrer">Poison Control guidance</a></p>
  <p>Use this guide for identification and general information. Have a qualified local mushroom expert confirm any specimen before consumption.</p>
  <p>Check collection rules with the land manager. Gathering mushrooms on Pennsylvania Game Commission lands requires permission.</p>
- <label for="mushroomSearch">Search mushrooms</label><input type="search" id="mushroomSearch" autocomplete="off">
- <label for="mushroomSeason">Fruiting season</label><select id="mushroomSeason"><option value="">All seasons</option><option>Spring</option><option>Summer</option><option>Fall</option><option>Winter</option></select>
- <p id="mushroomStatus" role="status"></p>
- <label for="mushroomSpecies">Mushroom species</label><select id="mushroomSpecies"></select>
  <article id="mushroomBody"></article>
 </section>
+<div id="guideMushroomFilter"> <label for="mushroomSeason">Fruiting season</label><select id="mushroomSeason"><option value="">All seasons</option><option>Spring</option><option>Summer</option><option>Fall</option><option>Winter</option></select>
 </div>
-</section>
-<section id="guideRegulations" aria-label="Pennsylvania regulations" hidden>
+<section id="guideRegulations" aria-label="Pennsylvania regulations">
  <p>Sources checked December 11, 2026. Dates and limits are a published snapshot.</p>
- <label for="guideRule">Species and season</label><select id="guideRule"></select>
  <label id="guideRuleUnit" hidden>Wildlife Management Unit <select id="guideWMU"><option value="">Choose a WMU</option></select></label>
  <article id="guideRuleBody" aria-live="polite"></article>
- <details><summary>What’s New</summary><div id="guideRegulationUpdates"></div></details>
 </section>
+<section id="guideRegulationUpdates" aria-label="Regulation updates"></section>
+</div>
 </dialog>
-<script src="field-layout.js?v=4a008fde1010360e553d"></script><script src="field-offline.js?v=4a008fde1010360e553d"></script><script src="field-records.js?v=4a008fde1010360e553d"></script><script src="field-plants.js?v=4a008fde1010360e553d"></script><script src="field-mushrooms.js?v=4a008fde1010360e553d"></script><script src="field-regulation-update.js?v=4a008fde1010360e553d"></script><script src="field-guide.js?v=4a008fde1010360e553d"></script><script src="field-gps.js?v=4a008fde1010360e553d"></script><script src="field-location.js?v=4a008fde1010360e553d"></script><script src="field-orientation.js?v=4a008fde1010360e553d"></script><script src="scouting-geometry.js?v=4a008fde1010360e553d"></script><script src="whitetail-scouting.js?v=4a008fde1010360e553d"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-layout.js?v=e06cd7e6b45884c852fd"></script><script src="field-offline.js?v=e06cd7e6b45884c852fd"></script><script src="field-records.js?v=e06cd7e6b45884c852fd"></script><script src="field-plants.js?v=e06cd7e6b45884c852fd"></script><script src="field-mushrooms.js?v=e06cd7e6b45884c852fd"></script><script src="field-regulation-update.js?v=e06cd7e6b45884c852fd"></script><script src="field-guide.js?v=e06cd7e6b45884c852fd"></script><script src="field-gps.js?v=e06cd7e6b45884c852fd"></script><script src="field-location.js?v=e06cd7e6b45884c852fd"></script><script src="field-orientation.js?v=e06cd7e6b45884c852fd"></script><script src="scouting-geometry.js?v=e06cd7e6b45884c852fd"></script><script src="whitetail-scouting.js?v=e06cd7e6b45884c852fd"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const scoutRetired=document.documentElement.hasAttribute('data-scout-retired');
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
