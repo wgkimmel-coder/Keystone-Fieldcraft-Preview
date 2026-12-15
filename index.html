@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="61449ca56d635809b4cb" data-scout-retired><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=61449ca56d635809b4cb"><link rel="stylesheet" href="assets/leaflet.css?v=61449ca56d635809b4cb"><script src="assets/leaflet.js?v=61449ca56d635809b4cb"></script><script src="vendor/leaflet-rotate.js?v=61449ca56d635809b4cb"></script><script src="assets/proj4.js?v=61449ca56d635809b4cb"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="bb0ec005fec79dc0bcd1" data-scout-retired><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=bb0ec005fec79dc0bcd1"><link rel="stylesheet" href="assets/leaflet.css?v=bb0ec005fec79dc0bcd1"><script src="assets/leaflet.js?v=bb0ec005fec79dc0bcd1"></script><script src="vendor/leaflet-rotate.js?v=bb0ec005fec79dc0bcd1"></script><script src="assets/proj4.js?v=bb0ec005fec79dc0bcd1"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -46,14 +46,12 @@
 <button type="button" id="scoutAccessCheck" disabled>Check mapped access</button><p id="scoutAccessStatus" role="status"></p><label>Access <select id="accessFilter"><option value="all">All</option><option>Easy</option><option>Moderate</option><option>Difficult</option><option>Very difficult</option><option value="unknown">Unknown</option></select></label> <label>Preference <select id="accessPreference"><option value="species">Terrain priority</option><option value="potential">Overall scouting potential</option><option value="easy">Easier access</option><option value="remote">Farther from reference point</option></select></label><p id="potentialNote" hidden>Overall potential uses experimental terrain weights. Access remains separate.</p></details><p style="font-size:.85rem">Analyze uses downloaded elevation offline or requests it from USGS online. Terrain clues are not proof of deer activity.</p><div id="resultsList"></div><p id="accessStatus">Set parking independently of your scouting area. Distance works outside the scan; approach grade requires elevation coverage.</p><p id="roadScoutStatus" role="status"></p><p id="habitatStatus" role="status"></p><div id="candidateDetails" style="padding:12px;border:1px solid #849985;border-radius:8px" hidden></div><details><summary>Technical analysis details</summary><p id="profile"></p><canvas id="section" width="465" height="160" hidden></canvas><pre id="status" role="status">Ready</pre><canvas id="map" width="465" height="465"></canvas></details><details><summary>Map legend &amp; limitations</summary><p>Orange: saddle; green: bench; red: ridge; blue: drainage. Verify access and hunting permission.</p></details></div></section>
 <section id="savedView" aria-label="Saved" hidden><h2>Saved</h2><p id="savedSummary"></p><div id="savedProperties"></div></section>
 <section id="journalView" aria-label="Journal" hidden><h2>Journal</h2><p>The journal is unavailable in this field-test preview.</p></section>
-<section id="moreView" aria-label="More" hidden><h2>More</h2><button type="button" id="guideOpen">Field guide</button></section>
 </div>
 </aside>
 <nav id="fieldNav" aria-label="Field navigation">
  <button type="button" data-view="map" aria-controls="mapView" aria-current="page">Map</button>
  <button type="button" data-view="saved" aria-controls="savedView">Saved</button>
  <button type="button" data-view="journal" aria-controls="journalView">Journal</button>
- <button type="button" data-view="more" aria-controls="moreView">More</button>
 </nav>
 <nav id="mobileActions" aria-label="Map actions" hidden>
  <button id="mobileScout" type="button" aria-haspopup="dialog" aria-controls="mobileScoutScreen">Scout</button>
@@ -76,7 +74,6 @@
  </div></section>
  <section class="toolsSection toolsGuides" aria-label="Field guides"><h3>Field guides</h3>
   <button type="button" id="toolsFieldGuide">Field guide</button>
-  <button type="button" data-guide="regulations">PA Regulations</button>
  </section>
  <section id="mobileToolLinks" class="toolsSection" aria-label="Personal records" hidden><h3>Personal records</h3>
   <button type="button" data-screen="mobileSavedScreen">Saved locations</button><button type="button" data-screen="mobileJournalScreen">Journal</button>
@@ -204,7 +201,7 @@
  <p id="settingsStatus" role="status"></p>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=61449ca56d635809b4cb"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+<script src="assets/geotiff.js?v=bb0ec005fec79dc0bcd1"></script><dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
 <form method="dialog"><button type="submit" aria-label="Close field guide">Close</button></form>
 <h2 id="fieldGuideTitle">Field guide</h2>
 <label for="guideMode">Guide</label><select id="guideMode"><option value="species">Hunting and fishing</option><option value="camp">Bushcraft</option><option value="regulations">PA Regulations</option></select>
@@ -245,7 +242,7 @@
  <article id="guideRuleBody" aria-live="polite"></article>
 </section>
 </dialog>
-<script src="field-layout.js?v=61449ca56d635809b4cb"></script><script src="field-offline.js?v=61449ca56d635809b4cb"></script><script src="field-records.js?v=61449ca56d635809b4cb"></script><script src="field-plants.js?v=61449ca56d635809b4cb"></script><script src="field-mushrooms.js?v=61449ca56d635809b4cb"></script><script src="field-guide.js?v=61449ca56d635809b4cb"></script><script src="field-gps.js?v=61449ca56d635809b4cb"></script><script src="field-location.js?v=61449ca56d635809b4cb"></script><script src="field-orientation.js?v=61449ca56d635809b4cb"></script><script src="scouting-geometry.js?v=61449ca56d635809b4cb"></script><script src="whitetail-scouting.js?v=61449ca56d635809b4cb"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-layout.js?v=bb0ec005fec79dc0bcd1"></script><script src="field-offline.js?v=bb0ec005fec79dc0bcd1"></script><script src="field-records.js?v=bb0ec005fec79dc0bcd1"></script><script src="field-plants.js?v=bb0ec005fec79dc0bcd1"></script><script src="field-mushrooms.js?v=bb0ec005fec79dc0bcd1"></script><script src="field-guide.js?v=bb0ec005fec79dc0bcd1"></script><script src="field-gps.js?v=bb0ec005fec79dc0bcd1"></script><script src="field-location.js?v=bb0ec005fec79dc0bcd1"></script><script src="field-orientation.js?v=bb0ec005fec79dc0bcd1"></script><script src="scouting-geometry.js?v=bb0ec005fec79dc0bcd1"></script><script src="whitetail-scouting.js?v=bb0ec005fec79dc0bcd1"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const scoutRetired=document.documentElement.hasAttribute('data-scout-retired');
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
