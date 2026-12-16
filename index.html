@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="69ea80d85076f9c7e0f3" data-scout-retired><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=69ea80d85076f9c7e0f3"><link rel="stylesheet" href="assets/leaflet.css?v=69ea80d85076f9c7e0f3"><script src="assets/leaflet.js?v=69ea80d85076f9c7e0f3"></script><script src="vendor/leaflet-rotate.js?v=69ea80d85076f9c7e0f3"></script><script src="assets/proj4.js?v=69ea80d85076f9c7e0f3"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="9f8302b9c3ae07335b0c" data-scout-retired><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=9f8302b9c3ae07335b0c"><link rel="stylesheet" href="assets/leaflet.css?v=9f8302b9c3ae07335b0c"><script src="assets/leaflet.js?v=9f8302b9c3ae07335b0c"></script><script src="vendor/leaflet-rotate.js?v=9f8302b9c3ae07335b0c"></script><script src="assets/proj4.js?v=9f8302b9c3ae07335b0c"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
@@ -201,7 +201,7 @@
  <p id="settingsStatus" role="status"></p>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=69ea80d85076f9c7e0f3"></script><dialog id="fieldGuide" data-guide-version="3.2" aria-label="Field guide">
+<script src="assets/geotiff.js?v=9f8302b9c3ae07335b0c"></script><dialog id="fieldGuide" data-guide-version="3.2" aria-label="Field guide">
 <div id="guideHeader">
  <form id="guideExit" method="dialog"><button type="submit" aria-label="Back to field tools">Back to field tools</button></form>
  <button type="button" id="guideBack" aria-label="Back" hidden></button>
@@ -242,7 +242,7 @@
 <section id="guideRegulationUpdates" aria-label="Regulation updates"></section>
 </div>
 </dialog>
-<script src="field-layout.js?v=69ea80d85076f9c7e0f3"></script><script src="field-slope.js?v=69ea80d85076f9c7e0f3"></script><script src="field-offline.js?v=69ea80d85076f9c7e0f3"></script><script src="field-records.js?v=69ea80d85076f9c7e0f3"></script><script src="field-plants.js?v=69ea80d85076f9c7e0f3"></script><script src="field-mushrooms.js?v=69ea80d85076f9c7e0f3"></script><script src="field-regulation-update.js?v=69ea80d85076f9c7e0f3"></script><script src="field-shelters.js?v=69ea80d85076f9c7e0f3"></script><script src="field-guide.js?v=69ea80d85076f9c7e0f3"></script><script src="field-gps.js?v=69ea80d85076f9c7e0f3"></script><script src="field-location.js?v=69ea80d85076f9c7e0f3"></script><script src="field-orientation.js?v=69ea80d85076f9c7e0f3"></script><script src="scouting-geometry.js?v=69ea80d85076f9c7e0f3"></script><script src="whitetail-scouting.js?v=69ea80d85076f9c7e0f3"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-layout.js?v=9f8302b9c3ae07335b0c"></script><script src="field-slope.js?v=9f8302b9c3ae07335b0c"></script><script src="field-offline.js?v=9f8302b9c3ae07335b0c"></script><script src="field-records.js?v=9f8302b9c3ae07335b0c"></script><script src="field-plants.js?v=9f8302b9c3ae07335b0c"></script><script src="field-mushrooms.js?v=9f8302b9c3ae07335b0c"></script><script src="field-regulation-update.js?v=9f8302b9c3ae07335b0c"></script><script src="field-shelters.js?v=9f8302b9c3ae07335b0c"></script><script src="field-guide.js?v=9f8302b9c3ae07335b0c"></script><script src="field-gps.js?v=9f8302b9c3ae07335b0c"></script><script src="field-location.js?v=9f8302b9c3ae07335b0c"></script><script src="field-orientation.js?v=9f8302b9c3ae07335b0c"></script><script src="scouting-geometry.js?v=9f8302b9c3ae07335b0c"></script><script src="whitetail-scouting.js?v=9f8302b9c3ae07335b0c"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const scoutRetired=document.documentElement.hasAttribute('data-scout-retired');
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
@@ -1473,7 +1473,7 @@ function wildlifeHabitatLayer(){
   style:{stroke:false,fillColor:'#2d9b50',fillOpacity:1}});
  const classes={3:'mature oak stands',4:'herbaceous openings',5:'winter thermal cover',6:'young aspen stands'};
  const species=[
-  ['Whitetail deer',[3,4,5],'Mast, forage and winter cover context.'],
+  ['Whitetail Deer',[3,4,5],'Mast, forage and winter cover context.'],
   ['Wild turkey',[3,4],'Mast and opening context. Brood cover and food availability are unverified.'],
   ['Ruffed grouse',[6],'Young aspen is one type of young forest. Other suitable young stands may be missing.'],
   ['Black bear',[3],'Mast-producing stand context. Current mast, den sites and other seasonal foods are unknown.'],
@@ -1486,7 +1486,7 @@ function wildlifeHabitatLayer(){
  controls.hidden=true;
  const speciesLabel=document.createElement('label'),select=document.createElement('select');
  speciesLabel.append('Habitat species ',select);
- species.forEach(([name],i)=>select.add(new Option(name,String(i))));
+ species.forEach(([name,ids],i)=>select.add(new Option(ids.length?name:name+' (unsupported)',String(i))));
  const opacityLabel=document.createElement('label'),opacity=document.createElement('input'),percent=document.createElement('output');
  Object.assign(opacity,{type:'range',min:'10',max:'80',step:'5',value:'40'});
  opacityLabel.append('Habitat opacity ',opacity,percent);
@@ -1519,8 +1519,7 @@ function wildlifeHabitatLayer(){
  }
  let timer,request;
  async function load(){
-  const [name,ids,note]=species[select.selectedIndex];
-  legendText.textContent=' '+name;
+  const [,ids,note]=species[select.selectedIndex];
   if(!ids.length){state('No supported habitat layer. '+note);return}
   if(map.getZoom()<12){state('Zoom in to level 12 for mapped habitat.');return}
   if(!navigator.onLine){state('Offline. Habitat data unavailable.');return}
@@ -1542,11 +1541,13 @@ function wildlifeHabitatLayer(){
    (available.length<ids.length?'Some selected data unavailable. ':'');
   state(status+' '+coverage+(polygons.length?' '+note:''));
  }
- function refresh(){
+ function refresh(immediate=false){
   request?.abort();
   clearTimeout(timer);
   layer.clearLayers();
-  timer=setTimeout(load,300);
+  legendText.textContent=' '+species[select.selectedIndex][0];
+  if(immediate===true)load();
+  else timer=setTimeout(load,300);
  }
  layer.on('add',()=>{
   controls.hidden=false;
@@ -1567,7 +1568,7 @@ function wildlifeHabitatLayer(){
   window.removeEventListener('offline',refresh);
   reportLayer(layer);
  });
- select.addEventListener('change',refresh);
+ select.addEventListener('change',()=>refresh(true));
  return layer;
 }
 const wildlifeHabitat=wildlifeHabitatLayer();
@@ -1648,7 +1649,7 @@ layersMenu.prepend(layerStatus,baseHeading);
 const habitatCoverage=document.createElement('p');
 habitatCoverage.className='layerCoverage';
 habitatCoverage.textContent='State Forest openings are a combined habitat layer. Individual polygons don’t identify confirmed food plots. The dedicated public PGC layer provides no mapped food plots.';
-layersMenu.append(wildlifeHabitat.settings,habitatCoverage);
+layersMenu.append(habitatCoverage);
 layersButton.setAttribute('aria-controls',layersMenu.id);
 function showLayers(open){
  layersMenu.hidden=!open;
@@ -1664,7 +1665,7 @@ keystoneFieldLayout.groupLayers(map,layersContainer,{
  Fishing:['Trout — stocked waters','Trout — stocked sections','PFBC Best Fishing Waters','Trout — Class A wild streams','Trout — natural reproduction','Trout — wilderness streams','Fishing and boating access','Fishing special regulations'],
  Habitat:['Wildlife Habitat','USGS land cover (2021)','State Forest openings','PGC ponds and wetlands (preview)'],
  'Motorized Recreation and Camping':['DCNR deer-season access roads','USFS full-size vehicle roads','USFS designated ATV trails','DCNR designated motorized campsites','DCNR designated primitive sites']
-});
+},{'Wildlife Habitat':wildlifeHabitat.settings});
 // Prevent quick successive menu taps from reaching Leaflet's double-tap zoom handler.
 L.DomEvent.on(layersContainer,'click dblclick',L.DomEvent.stopPropagation);
 map.on('click',()=>{if(!keystoneFieldLayout.isMobile())showLayers(false)});
