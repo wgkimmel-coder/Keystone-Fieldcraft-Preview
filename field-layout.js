@@ -39,11 +39,13 @@
   returning=true;
   history.back();
  }
- function exitScreens(){
-  if(!stack.length||returning)return;
+ function exitScreens(after){
+  if(returning)return;
+  if(!stack.length){after?.();return;}
   const depth=stack.length;
   returning=true;
   show([]);
+  if(after)root.addEventListener('popstate',after,{once:true});
   history.go(-depth);
  }
  root.addEventListener('popstate',event=>{
@@ -93,8 +95,10 @@
     if(active)tab.setAttribute('aria-current','page');
     else tab.removeAttribute('aria-current');
    }
-   if(name==='saved')document.getElementById('savedProperties').append(property);
-   else document.querySelector('#scoutControls h2').after(property);
+   if(!document.documentElement.hasAttribute('data-scout-retired')){
+    if(name==='saved')document.getElementById('savedProperties').append(property);
+    else document.querySelector('#scoutControls h2').after(property);
+   }
    if(previous!==name||name!=='map')setSheet(name==='map'?mapSheet:'partial');
    document.getElementById('sheetScroll').scrollTop=0;
   }
@@ -138,7 +142,7 @@
   group();
   map.on('layeradd layerremove fieldlayerselection',()=>requestAnimationFrame(group));
  }
- function initializeMobile({map,L,gps,layersMenu,isExploring,getDrawing,getScoutStatus,getFieldPoint,guidePopup}){
+ function initializeMobile({map,L,gps,layersMenu,isExploring,getDrawing,getScoutStatus,getFieldPoint,saveFieldMark,openFieldRecords,guidePopup}){
   const find=id=>document.getElementById(id);
   const scout=find('mobileScoutScreen'),tools=find('toolsDialog'),strip=find('mobileDrawing');
   const summary=find('mobileScoutSummary'),markList=find('mobileMarks');
@@ -216,10 +220,12 @@
   }
   find('mobileMark').onclick=openMark;
   find('toolsMark').onclick=openMark;
+  if(saveFieldMark)find('mobileMarkStorage').textContent='Waypoints are saved on this device.';
   find('mobileMarkSave').onclick=()=>{
    if(!markCenter)return;
    const point=markCenter;
    const name=find('mobileMarkName').value.trim()||'Mark '+(markCount+1);
+   try{saveFieldMark?.(name,point)}catch(error){markStatus.textContent=error.message;return}
    markCount++;
    const label=document.createElement('span');
    label.textContent=name;
@@ -243,7 +249,7 @@
    button.onclick=()=>chooseStep(button.dataset.scoutStep);
   }
   for(const button of find('mobileToolLinks').querySelectorAll('button')){
-   button.onclick=()=>openScreen(button.dataset.screen);
+   button.onclick=()=>openFieldRecords?openFieldRecords(button.dataset.screen):openScreen(button.dataset.screen);
   }
   for(const id of ['start','changeArea']){
    find(id).addEventListener('click',()=>{
@@ -271,6 +277,7 @@
     [find('gpsPanel'),find('mobileGpsSettings')],
    ];
    for(const [element,parent] of placements){
+    if(document.documentElement.hasAttribute('data-scout-retired')&&element.closest('#propertyPicker'))continue;
     if(compact)move(element,parent);
     else restore(element);
    }

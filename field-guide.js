@@ -338,14 +338,29 @@
    : seasonEnds[ruleId];
   return {edition,warning:end&&date>end?'Expired season. The last date listed in this selection has passed. Check the current official rules for other seasons or exceptions.':''};
  }
+ const antlerDigest='https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/hunttrap/law/pa%20game%20hunttrap%20digest%2026-27.pdf';
+ const threeUpUnits=['1A','1B','2A','2B','2D'];
+ function antlerRows(unit){
+  const threshold=unit?(threeUpUnits.includes(unit)
+    ?'Three points on one antler, excluding the brow tine. The main beam tip counts.'
+    :'Three points on one antler. A qualifying brow tine counts.')
+   :'Choose your WMU. Three points on one antler are required for most hunters. WMUs 1A, 1B, 2A, 2B and 2D exclude the brow tine.';
+  return [
+   [unit?'WMU '+unit+' antler point restriction':'Antler point restrictions',threshold],
+   ['Counting points','A projection counts at one inch or more from base to tip. The main beam tip counts regardless of length. The brow tine is directly above the antler burr. Count on one antler at a time.'],
+   ['Statewide hunter exemptions','Junior license holders, mentored youth, hunters with a permit to use a vehicle as a blind, and Pennsylvania residents on active duty in the U.S. Armed Services may take an antlered deer with two or more points on one antler or a spike at least three inches long. Senior license holders follow the standard WMU rule.'],
+  ];
+ }
  const extendedArchery=['2B','5C','5D'];
  const rules=[
   {id:'deer-archery',title:'Deer · archery',source:seasons,unit:true,rows:unit=>[
    ['Statewide regular dates','Oct. 3–Nov. 20, 2026 and Dec. 26, 2026–Jan. 24, 2027'],
    ...(extendedArchery.includes(unit)?[['WMU '+unit,'Sept. 19–Nov. 27, 2026 and Dec. 26, 2026–Jan. 24, 2027']]:[]),
+   ...antlerRows(unit),
    ['Limit','One antlered deer per hunting license year. One antlerless deer with each required antlerless license.'],
   ]},
-  {id:'deer-firearms',title:'Deer · regular firearms',source:seasons,rows:()=>[
+  {id:'deer-firearms',title:'Deer · regular firearms',source:seasons,unit:true,rows:unit=>[
+   ...antlerRows(unit),
    ['Statewide dates','Nov. 28–Dec. 13, 2026'],['Limit','One antlered deer per hunting license year. One antlerless deer with each required antlerless license.'],
   ]},
   {id:'fall-turkey',title:'Fall wild turkey',source:seasons,unit:true,rows:unit=>[
@@ -459,6 +474,7 @@
     'Check your WMU, hunting method and licenses in the current PGC rules before heading out. The dates here cover the listed regular seasons.';
    const sources=document.createElement('ul');
    const links=[['Official '+(rule.fish?'PFBC 2026 summary':'PGC seasons and bag limits'),rule.source]];
+   if(rule.id.startsWith('deer-'))links.push(['PGC Hunting & Trapping Digest, antler restrictions (page 25)',antlerDigest+'#page=27']);
    if(rule.fish)links.push(['PFBC water-specific regulations',rule.id==='trout'?troutRules:fishing+'/seasons-sizes-and-creel-limits']);
    if(rule.id==='trout')links.push(['Current PFBC trout stocking calendar',pfbcStocking],
     ['PFBC trout stocking program and updates',pfbcStockingProgram]);
@@ -521,7 +537,7 @@
    return [heading,...visual,...paragraphs,...citations];
   }
   const mushroomPanel=document.getElementById('guideMushrooms');
-  const {entries:mushroomEntries,render:renderMushroom}=keystoneMushrooms.initialize(officialLink);
+  const {entries:mushroomEntries,render:renderMushroom,thumbnail:mushroomThumbnail}=keystoneMushrooms.initialize(officialLink);
   const ediblePanel=document.getElementById('guideEdibles');
   const plantBody=document.getElementById('guidePlantBody');
   function renderPlant(plant){
@@ -581,6 +597,14 @@
   }
   function article(title,keywords,show,thumbnail){
    return {title,keywords,show,thumbnail};
+  }
+  function photoThumbnail(src){
+   const image=document.createElement('img');
+   image.className='guidePhotoThumbnail';
+   image.src=src;
+   image.alt='';
+   image.loading='lazy';
+   return image;
   }
   function campArticle(entry){
    return article(entry[0],'',()=>{
@@ -642,11 +666,55 @@
     ...article(profile.name,profile.aliases+' '+profile.taxon,()=>{
      renderMushroom(profile);
      return mushroomPanel;
-    }),seasons:profile.seasons,
+    },()=>photoThumbnail(mushroomThumbnail(profile))),seasons:profile.seasons,
    })),
   };
+  const treePanel=document.createElement('section');
+  const trees={
+   title:'Tree Identification',icon:'🌳',tone:'moss',
+   children:[...keystoneTrees].sort((a,b)=>a.name.localeCompare(b.name)).map(tree=>
+    article(tree.name,[tree.scientific,tree.features,tree.winter,tree.similar].join(' '),()=>{
+     treePanel.replaceChildren();
+     const scientific=document.createElement('p');
+     const italic=document.createElement('i');
+     italic.textContent=tree.scientific;
+     scientific.append(italic);
+     treePanel.append(scientific,fieldList([
+      ['Field marks',tree.features],['Winter identification',tree.winter],
+      ['Typical habitat',tree.habitat],['Bushcraft uses',tree.uses],
+      ['Look-alikes',tree.similar],
+     ]));
+     const permission=document.createElement('p');
+     permission.textContent='Collect only where permitted and get permission before cutting or removing wood. Use several field marks to confirm an identification.';
+     const source=document.createElement('a');
+     source.href=tree.source;
+     source.textContent='Species reference and photograph gallery · NC State Extension';
+     treePanel.append(permission,source);
+     for(const photo of tree.photos){
+      const figure=document.createElement('figure');
+      figure.className='guide-tree-photo';
+      const image=document.createElement('img');
+      image.src=photo.src;
+      image.alt=tree.name+' · '+photo.role;
+      image.loading='lazy';
+      const caption=document.createElement('figcaption');
+      const license=document.createElement('a');
+      license.href=photo.license;
+      const [,kind,version]=new URL(photo.license).pathname.split('/');
+      license.textContent=kind==='zero'?'CC0 '+version:'CC '+kind.toUpperCase()+' '+version;
+      const photoSource=document.createElement('a');
+      photoSource.href=photo.source||tree.source;
+      photoSource.textContent='Photo source';
+      caption.append(photo.role+' · '+photo.credit+' · ',license,' · ',photoSource,' · resized for offline use');
+      figure.append(image,caption);
+      treePanel.append(figure);
+     }
+     return treePanel;
+    },()=>photoThumbnail(tree.photos[0].src))),
+  };
   const campEntry=name=>campArticle(campcraft.find(entry=>entry[0]===name));
-  const home={title:'Field guide',children:[
+  // Retain archived topics in source; only active topics enter the guide and search index.
+  const guideTopics=[
    {title:'Hunting and fishing',icon:'🎣',tone:'water',children:Object.entries(species).map(([id,entry])=>article(entry.name,id,()=>{
     renderSpecies(entry);
     return hunting;
@@ -663,10 +731,13 @@
     article(plant.name,plant.scientific,()=>{
      renderPlant(plant);
      return ediblePanel;
-    }))},
+    },()=>photoThumbnail('field-guide-photos/'+plant.photo)))},
    mushrooms,
+   trees,
    {...campEntry('Food'),title:'Camp food',icon:'🥣',tone:'bark'},
-  ]};
+  ];
+  const activeTopics=new Set(['PA Regulations','Wild Edibles','Mushrooms','Tree Identification']);
+  const home={title:'Field guide',children:guideTopics.filter(topic=>activeTopics.has(topic.title))};
 
   const list=document.getElementById('guideBrowse');
   const reader=document.getElementById('guideReader');
@@ -674,6 +745,34 @@
   const search=document.getElementById('guideSearch');
   const back=document.getElementById('guideBack');
   const heading=document.getElementById('guidePageTitle');
+  const download=document.getElementById('guideDownload');
+  const downloadStatus=document.getElementById('guideDownloadStatus');
+  const pdfNames={'Wild Edibles':'wild-edibles','Mushrooms':'mushrooms','Tree Identification':'tree-identification'};
+  download.onclick=async()=>{
+   const name=pdfNames[current.page.title];
+   const filename='keystone-'+name+'.pdf';
+   download.disabled=true;
+   downloadStatus.hidden=false;
+   downloadStatus.textContent='Preparing PDF…';
+   try{
+    const response=await fetch('guide-pdfs/'+filename+'?v='+document.documentElement.dataset.shellVersion);
+    if(!response.ok||!response.headers.get('Content-Type')?.includes('application/pdf'))
+     throw new Error('PDF unavailable');
+    const url=URL.createObjectURL(await response.blob());
+    const link=document.createElement('a');
+    link.href=url;
+    link.download=filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    downloadStatus.hidden=true;
+   }catch{
+    downloadStatus.textContent='PDF unavailable. Open the guide online to finish downloading its offline files.';
+   }finally{
+    download.disabled=false;
+   }
+  };
   const filterSlot=document.getElementById('guideFilter');
   const exit=document.getElementById('guideExit');
   const searchToggle=document.getElementById('guideSearchToggle');
@@ -757,6 +856,8 @@
    exit.hidden=step>0;
    back.hidden=!step;
    search.hidden=!searching;
+   download.hidden=searching||!pdfNames[page.title]||!document.documentElement.hasAttribute('data-production-map');
+   downloadStatus.hidden=true;
    searchToggle.hidden=searching;
    searchToggle.setAttribute('aria-expanded',String(searching));
    search.value=query;

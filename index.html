@@ -1,5 +1,6 @@
-<!doctype html><html lang="en" data-isolated-preview data-shell-version="d061572ebb420d768050" data-scout-retired><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=d061572ebb420d768050"><link rel="stylesheet" href="assets/leaflet.css?v=d061572ebb420d768050"><script src="assets/leaflet.js?v=d061572ebb420d768050"></script><script src="vendor/leaflet-rotate.js?v=d061572ebb420d768050"></script><script src="assets/proj4.js?v=d061572ebb420d768050"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
+<!doctype html><html lang="en" data-isolated-preview data-shell-version="1f9b6be8e51dc8ac2622" data-scout-retired><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Keystone Fieldcraft — Development</title><link rel="stylesheet" href="field-layout.css?v=1f9b6be8e51dc8ac2622"><link rel="stylesheet" href="assets/leaflet.css?v=1f9b6be8e51dc8ac2622"><script src="assets/leaflet.js?v=1f9b6be8e51dc8ac2622"></script><script src="vendor/leaflet-rotate.js?v=1f9b6be8e51dc8ac2622"></script><script src="assets/proj4.js?v=1f9b6be8e51dc8ac2622"></script><header><h1>Keystone Fieldcraft</h1></header><main id="workspace"><div id="mapPane"><div id="topo"></div><div id="scanProgress" role="status" aria-live="polite" hidden><span id="scanStage">Preparing analysis…</span></div>
 <div id="mapStatusRack">
+ <button id="selectPropertyOpen" type="button" aria-haspopup="dialog" aria-controls="selectPropertyScreen" hidden>Select Property</button>
  <p id="selected">Tap map to set parking, then scouting area.</p>
  <p id="currentWMU" role="status">WMU: tap map or GPS</p>
  <div id="mobileGpsStatus" hidden></div>
@@ -21,7 +22,7 @@
 </div>
 <div id="sheetScroll">
 <section id="mapView" aria-label="Map">
-<div id="panelContent"><div hidden><button id="explore">Explore map</button><button id="scout">Find hunting spots</button></div><section id="scoutControls"><h2>Find hunting spots</h2><div id="propertySlot"><label style="display:block">Property <select id="propertySelect" style="width:100%"><option value="">Choose property / explore anywhere</option></select></label></div><p id="propertyStatus" style="font-size:12px;margin:4px 0"></p><details><summary>Optional search settings</summary><label>Land <select id="landMode"><option value="any" selected>All land (verify permission)</option><option value="sgl">State Game Lands only</option><option value="forest">State Forests (boundaries only)</option><option value="public">Game Lands and State Forests (boundaries only)</option></select></label><p id="scoutLandNotice" role="status" hidden></p><label>Maximum distance from start <select id="maxDistance"><option value="0">Unlimited</option><option value="300">300 yd</option><option value="800">800 yd</option><option value="1500">1,500 yd</option><option value="3000">3,000 yd</option></select></label></details> <label>Radius <select id="radius"><option value="228.6">250 yards</option><option value="457.2" selected>500 yards</option><option value="914.4">1,000 yards</option></select></label> <details><summary>Advanced terrain filter</summary><label>Terrain <select id="filter"><option value="all">All</option><option value="saddle">Saddles</option><option value="bench">Benches</option><option value="ridge">Ridges</option><option value="drainage">Drainages</option></select></label></details> <button id="drawArea">Draw hunt boundary</button><button id="undoCorner" type="button" hidden>Undo corner</button><button id="clearArea" hidden>Clear boundary</button><button id="changeArea">Change scouting point</button><button id="start">Set optional starting point</button><button id="clearStart" type="button" hidden>Remove starting point</button><button id="run">Find hunting spots</button><button id="cancelScan" type="button" hidden>Cancel analysis</button><p id="scoutProgress" role="status" hidden></p></section><details><summary>Filter results and whitetail profile</summary>
+<div id="panelContent"><div hidden><button id="explore">Explore map</button><button id="scout">Find hunting spots</button></div><section id="scoutControls"><h2>Find hunting spots</h2><div id="propertySlot"><label style="display:block" for="propertySelect">Property</label><select id="propertySelect" style="width:100%"><option value="">Choose a property</option></select></div><p id="propertyStatus" style="font-size:12px;margin:4px 0"></p><details><summary>Optional search settings</summary><label>Land <select id="landMode"><option value="any" selected>All land (verify permission)</option><option value="sgl">State Game Lands only</option><option value="forest">State Forests (boundaries only)</option><option value="public">Game Lands and State Forests (boundaries only)</option></select></label><p id="scoutLandNotice" role="status" hidden></p><label>Maximum distance from start <select id="maxDistance"><option value="0">Unlimited</option><option value="300">300 yd</option><option value="800">800 yd</option><option value="1500">1,500 yd</option><option value="3000">3,000 yd</option></select></label></details> <label>Radius <select id="radius"><option value="228.6">250 yards</option><option value="457.2" selected>500 yards</option><option value="914.4">1,000 yards</option></select></label> <details><summary>Advanced terrain filter</summary><label>Terrain <select id="filter"><option value="all">All</option><option value="saddle">Saddles</option><option value="bench">Benches</option><option value="ridge">Ridges</option><option value="drainage">Drainages</option></select></label></details> <button id="drawArea">Draw hunt boundary</button><button id="undoCorner" type="button" hidden>Undo corner</button><button id="clearArea" hidden>Clear boundary</button><button id="changeArea">Change scouting point</button><button id="start">Set optional starting point</button><button id="clearStart" type="button" hidden>Remove starting point</button><button id="run">Find hunting spots</button><button id="cancelScan" type="button" hidden>Cancel analysis</button><p id="scoutProgress" role="status" hidden></p></section><details><summary>Filter results and whitetail profile</summary>
 <label>Scouting season <select id="whitetailSeason">
  <option value="">Terrain only</option><option value="early">Early season</option><option value="preRut">Pre-rut</option>
  <option value="rut">Peak rut</option><option value="postRut">Post-rut</option>
@@ -70,6 +71,7 @@
  <section class="toolsSection" aria-label="Map and GPS"><h3>Map and GPS</h3><div id="mapTools">
   <button id="locationOpen" type="button">Find location</button><button id="toolsMark" type="button">Mark Location</button>
   <button type="button" id="deerForecastOpen">Deer Movement Forecast</button>
+  <button type="button" id="moonPhasesOpen">Moon Phases</button>
   <button id="measureTool" data-map-action>Measure</button><button id="clearMeasure" data-map-action hidden>Clear measure</button>
   <button type="button" id="startSelected" hidden>Start at selected point</button><button id="copyPoint" data-map-action hidden>Copy point</button>
  </div></section>
@@ -96,6 +98,14 @@
  <p><a href="https://doi.org/10.1155/2010/459610">Deer activity research</a> ·
  <a href="https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/white-tailed-deer">Pennsylvania Game Commission</a> ·
  <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a></p>
+</dialog>
+<dialog id="moonPhases" class="mobileScreen" aria-labelledby="moonPhasesTitle">
+ <form method="dialog" class="screenReturn"><button>Back to Field tools</button></form>
+ <h2 id="moonPhasesTitle">Moon Phases</h2>
+ <p id="moonPhasesLocation"></p>
+ <label for="moonPhasesDay">Day</label>
+ <select id="moonPhasesDay"></select>
+ <div id="moonPhasesDetails"></div>
 </dialog>
 <dialog id="locationSearch" class="mobileScreen" aria-labelledby="locationTitle">
  <form method="dialog" class="screenReturn"><button>Back to map</button></form>
@@ -189,11 +199,22 @@
  <form method="dialog" class="screenReturn"><button>Back to map</button></form><h2 id="mobileLayersTitle">Layers</h2>
  <div id="mobileLayersContent"></div>
 </dialog>
+<dialog id="terrainViewer" aria-labelledby="terrainViewerTitle">
+ <div class="terrainViewerBar"><form method="dialog"><button type="submit" autofocus>Back to 2D</button></form><h2 id="terrainViewerTitle">3D Terrain</h2></div>
+ <p id="terrainViewerOffline" role="status" hidden>3D Terrain requires an internet connection.</p>
+</dialog>
 <dialog id="mobileMarkScreen" class="mobileScreen" aria-labelledby="mobileMarkTitle">
  <form method="dialog" class="screenReturn"><button>Back to map</button></form><h2 id="mobileMarkTitle">Mark a location</h2>
  <p id="mobileMarkPosition" role="status"></p>
  <label for="mobileMarkName">Name</label><input id="mobileMarkName" maxlength="80" autocomplete="off">
- <p>Marks are kept for this session.</p><button id="mobileMarkSave" type="button" disabled>Mark location</button>
+ <p id="mobileMarkStorage">Marks are kept for this session.</p><button id="mobileMarkSave" type="button" disabled>Mark location</button>
+</dialog>
+<dialog id="selectPropertyScreen" class="mobileScreen" aria-labelledby="selectPropertyTitle">
+ <form method="dialog" class="screenReturn"><button>Back to map</button></form>
+ <h2 id="selectPropertyTitle">Select Property</h2>
+ <div id="propertyPicker"></div>
+ <button id="showSelectedProperty" type="button">Show on map</button>
+ <button id="clearSelectedProperty" type="button">Clear Selection</button>
 </dialog>
 <dialog id="mobileSavedScreen" class="mobileScreen" aria-labelledby="mobileSavedTitle">
  <form method="dialog" class="screenReturn"><button>Back to map</button></form><h2 id="mobileSavedTitle">Saved locations</h2>
@@ -213,9 +234,10 @@
  <button id="settingsSave" type="button">Save All Settings</button>
  <button id="settingsRestore" type="button">Restore Defaults</button>
  <p id="settingsStatus" role="status"></p>
+ <button id="accountSettingsOpen" type="button" hidden>Backup, restore and account</button>
  <p id="mobileGpsHint">Start GPS from the map to change tracking options.</p><div id="mobileGpsSettings"></div>
 </dialog>
-<script src="assets/geotiff.js?v=d061572ebb420d768050"></script><dialog id="fieldGuide" data-guide-version="3.2" aria-label="Field guide">
+<script src="assets/geotiff.js?v=1f9b6be8e51dc8ac2622"></script><dialog id="fieldGuide" data-guide-version="3.2" aria-label="Field guide">
 <div id="guideHeader">
  <form id="guideExit" method="dialog"><button type="submit" aria-label="Back to field tools">Back to field tools</button></form>
  <button type="button" id="guideBack" aria-label="Back" hidden></button>
@@ -224,6 +246,8 @@
 </div>
 <input type="search" id="guideSearch" aria-label="Search field guide" placeholder="Search field guide" autocomplete="off" hidden>
 <div id="guideFilter"></div>
+<button id="guideDownload" type="button" hidden>Download PDF</button>
+<p id="guideDownloadStatus" role="status" hidden></p>
 <ul id="guideBrowse"></ul>
 <p id="guideNoResults" role="status" hidden>No matching topics.</p>
 <div id="guideReader" hidden></div>
@@ -256,7 +280,7 @@
 <section id="guideRegulationUpdates" aria-label="Regulation updates"></section>
 </div>
 </dialog>
-<script src="field-layout.js?v=d061572ebb420d768050"></script><script src="vendor/astronomy-engine-2.1.19.js?v=d061572ebb420d768050"></script><script src="field-deer-forecast.js?v=d061572ebb420d768050"></script><script src="field-slope.js?v=d061572ebb420d768050"></script><script src="field-offline.js?v=d061572ebb420d768050"></script><script src="field-records.js?v=d061572ebb420d768050"></script><script src="field-plants.js?v=d061572ebb420d768050"></script><script src="field-mushrooms.js?v=d061572ebb420d768050"></script><script src="field-regulation-update.js?v=d061572ebb420d768050"></script><script src="field-shelters.js?v=d061572ebb420d768050"></script><script src="field-guide.js?v=d061572ebb420d768050"></script><script src="field-gps.js?v=d061572ebb420d768050"></script><script src="field-location.js?v=d061572ebb420d768050"></script><script src="field-orientation.js?v=d061572ebb420d768050"></script><script src="scouting-geometry.js?v=d061572ebb420d768050"></script><script src="whitetail-scouting.js?v=d061572ebb420d768050"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
+<script src="field-layout.js?v=1f9b6be8e51dc8ac2622"></script><script src="vendor/astronomy-engine-2.1.19.js?v=1f9b6be8e51dc8ac2622"></script><script src="field-deer-forecast.js?v=1f9b6be8e51dc8ac2622"></script><script src="field-slope.js?v=1f9b6be8e51dc8ac2622"></script><script src="field-offline.js?v=1f9b6be8e51dc8ac2622"></script><script src="field-records.js?v=1f9b6be8e51dc8ac2622"></script><script src="field-plants.js?v=1f9b6be8e51dc8ac2622"></script><script src="field-mushrooms.js?v=1f9b6be8e51dc8ac2622"></script><script src="field-regulation-update.js?v=1f9b6be8e51dc8ac2622"></script><script src="field-shelters.js?v=1f9b6be8e51dc8ac2622"></script><script src="field-trees.js?v=1f9b6be8e51dc8ac2622"></script><script src="field-guide.js?v=1f9b6be8e51dc8ac2622"></script><script src="field-gps.js?v=1f9b6be8e51dc8ac2622"></script><script src="field-location.js?v=1f9b6be8e51dc8ac2622"></script><script src="field-orientation.js?v=1f9b6be8e51dc8ac2622"></script><script src="scouting-geometry.js?v=1f9b6be8e51dc8ac2622"></script><script src="whitetail-scouting.js?v=1f9b6be8e51dc8ac2622"></script><script>// USGS experimental adapter. Decoder injected; no storage or production access.
 const scoutRetired=document.documentElement.hasAttribute('data-scout-retired');
 const terrainContextCells=4,terrainProfileMeters=40;
 function elevationRequest({east,north,radius=457.2,spacing=10}){
@@ -1326,12 +1350,11 @@ function forecastWindLayer(){
  });
  return layer;
 }
-function weatherForecastLayer(){
- const layer=L.layerGroup();
- const cache=new Map();
- const refreshInterval=15*60*1000,maxAge=6*60*60*1000;
- const fields='temperature_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability,weather_code,relative_humidity_2m,pressure_msl';
- const days='weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset';
+async function readOpenMeteo(query,signal){
+ const response=await fetch('https://api.open-meteo.com/v1/forecast?'+query,{signal});
+ if(!response.ok)throw Object.assign(Error('Open-Meteo forecast unavailable'),{status:response.status});
+ return response.json();
+}
  const conditions={
   0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',
   51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',56:'Light freezing drizzle',57:'Freezing drizzle',
@@ -1340,8 +1363,14 @@ function weatherForecastLayer(){
   81:'Rain showers',82:'Heavy rain showers',85:'Snow showers',86:'Heavy snow showers',
   95:'Thunderstorms',96:'Thunderstorms with hail',99:'Severe thunderstorms with hail',
  };
- let timer,controller,rateLimitedUntil=0;
  const condition=code=>conditions[code]||'Conditions unavailable';
+function weatherForecastLayer(){
+ const layer=L.layerGroup();
+ const cache=new Map();
+ const refreshInterval=15*60*1000,maxAge=6*60*60*1000;
+ const fields='temperature_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability,weather_code,relative_humidity_2m,pressure_msl';
+ const days='weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset';
+ let timer,controller,rateLimitedUntil=0;
  const number=(value,unit,digits=0)=>Number.isFinite(value)?value.toFixed(digits)+unit:'Unavailable';
  const windFrom=value=>Number.isFinite(value)?nwsDirections[Math.round(value/22.5)%16]:'direction unavailable';
  const key=point=>point.lat.toFixed(2)+','+point.lng.toFixed(2);
@@ -1419,10 +1448,10 @@ function weatherForecastLayer(){
      current:fields,hourly:fields,daily:days,temperature_unit:'fahrenheit',wind_speed_unit:'mph',
      timezone:'auto',timeformat:'unixtime',forecast_days:'7',
     });
-    const response=await fetch('https://api.open-meteo.com/v1/forecast?'+query,{signal});
-    if(response.status===429)rateLimitedUntil=now+refreshInterval;
-    if(!response.ok)throw Error('Forecast unavailable');
-    const data=await response.json();
+    const data=await readOpenMeteo(query,signal).catch(error=>{
+     if(error.status===429)rateLimitedUntil=now+refreshInterval;
+     throw error;
+    });
     signal.throwIfAborted();
     const results=Array.isArray(data)?data:[data];
     if(results.length!==missing.length)throw Error('Forecast locations disagree');
@@ -1672,6 +1701,36 @@ function showLayers(open){
 showLayers(false);
 layersButton.onclick=()=>showLayers(layersMenu.hidden);
 layersContainer.prepend(layersButton);
+const terrainOption=document.createElement('button');
+terrainOption.type='button';
+terrainOption.textContent='3D Terrain';
+terrainOption.setAttribute('aria-haspopup','dialog');
+const terrainViewer=document.getElementById('terrainViewer');
+const terrainOffline=document.getElementById('terrainViewerOffline');
+let terrainFrame;
+terrainOption.onclick=()=>{
+ const position=map.getCenter();
+ document.getElementById('mobileLayersScreen').close();
+ showLayers(false);
+ terrainOffline.hidden=navigator.onLine;
+ terrainViewer.showModal();
+ if(!navigator.onLine)return;
+ const params=new URLSearchParams({lat:position.lat,lng:position.lng,zoom:map.getZoom(),
+  v:document.documentElement.dataset.shellVersion||'dev'});
+ terrainFrame=document.createElement('iframe');
+ terrainFrame.title='Interactive 3D terrain';
+ terrainFrame.src='terrain-viewer.html?'+params;
+ terrainViewer.append(terrainFrame);
+};
+terrainViewer.onclose=()=>{
+ terrainFrame?.remove();
+ terrainFrame=undefined;
+ (keystoneFieldLayout.isMobile()?document.getElementById('mobileLayers'):layersButton).focus();
+};
+window.addEventListener('message',event=>{
+ if(event.origin===location.origin&&event.source===terrainFrame?.contentWindow&&event.data==='close-terrain-viewer')
+  terrainViewer.close();
+});
 keystoneFieldLayout.groupLayers(map,layersContainer,{
  Terrain:['USGS contours','Terrain shading','Slope Angle','USGS hydrography'],
  Weather:['Wind','Forecast'],
@@ -1679,7 +1738,7 @@ keystoneFieldLayout.groupLayers(map,layersContainer,{
  Fishing:['Trout — stocked waters','Trout — stocked sections','PFBC Best Fishing Waters','Trout — Class A wild streams','Trout — natural reproduction','Trout — wilderness streams','Fishing and boating access','Fishing special regulations'],
  Habitat:['Wildlife Habitat','USGS land cover (2021)','State Forest openings','PGC ponds and wetlands (preview)'],
  'Motorized Recreation and Camping':['DCNR deer-season access roads','USFS full-size vehicle roads','USFS designated ATV trails','DCNR designated motorized campsites','DCNR designated primitive sites']
-},{'Wildlife Habitat':wildlifeHabitat.settings});
+},{'Wildlife Habitat':wildlifeHabitat.settings,'Slope Angle':terrainOption});
 // Prevent quick successive menu taps from reaching Leaflet's double-tap zoom handler.
 L.DomEvent.on(layersContainer,'click dblclick',L.DomEvent.stopPropagation);
 map.on('click',()=>{if(!keystoneFieldLayout.isMobile())showLayers(false)});
@@ -1761,13 +1820,111 @@ scoutAccess.disabled=!ranked.length;windLookup.disabled=!ranked.length;ranked.fo
  (result.offline&&publicLandContains?' Filtered using downloaded boundaries. Check current hunting restrictions.':'');status.textContent=(result.offline?'Decoded downloaded USGS elevation · '+(result.coverageAreas>1?result.coverageAreas+' areas · ':''):'Decoded ')+result.n+' × '+result.n+' cells; elevation '+min.toFixed(1)+'–'+max.toFixed(1)+' m. Candidates: '+groups.length+' (not validated).'}catch(e){const message=abort.signal.aborted&&abort.signal.reason?.name==='AbortError'?'Analysis cancelled.':'Analysis failed: '+(abort.signal.aborted?abort.signal.reason:e).message;status.textContent=message;habitatStatus.textContent=message;}finally{clearTimeout(timer);scanAbort=null;cancelScan.hidden=true;scoutProgress.hidden=true;scanProgress.hidden=true;btn.textContent='Find hunting spots';btn.disabled=false}};
 // Read-only view of existing app data. Never write or sync from this preview.
 const propertySelect=document.getElementById('propertySelect'),propertyStatus=document.getElementById('propertyStatus'),propertyLayer=L.layerGroup().addTo(map);
-const isolatedPreview=document.documentElement.hasAttribute('data-isolated-preview');
-let propertyData=null;try{const raw=isolatedPreview?null:localStorage.getItem('pahuntscout1');if(raw)propertyData=JSON.parse(raw)}catch{}
-const propertyPoints=Array.isArray(propertyData?.points)?propertyData.points:[],propertyLogs=Array.isArray(propertyData?.logs)?propertyData.logs:[],propertyNames=[...new Set([...(Array.isArray(propertyData?.properties)?propertyData.properties:[]),...propertyPoints.map(p=>p?.site),...propertyLogs.map(p=>p?.site)].filter(x=>typeof x==='string'&&x.trim()&&x!=='All'))].sort((a,b)=>a.localeCompare(b));
-for(const name of propertyNames)propertySelect.add(new Option(name,name));
+const productionMap=document.documentElement.hasAttribute('data-production-map');
+const isolatedPreview=document.documentElement.hasAttribute('data-isolated-preview')&&!productionMap;
+let propertyPoints=[],propertyLogs=[],propertyNames=[],savedProperties=[],activeProperty='';
+const validPropertyPoint=(lat,lon)=>lat!=null&&lon!=null&&String(lat).trim()!==''&&String(lon).trim()!==''&&
+ Number.isFinite(Number(lat))&&Number.isFinite(Number(lon))&&Math.abs(Number(lat))<=90&&Math.abs(Number(lon))<=180;
+function refreshSavedProperties(){
+ const selected=scoutRetired?activeProperty:propertySelect.value;
+ let data;try{if(!isolatedPreview)data=JSON.parse(localStorage.getItem('pahuntscout1'))}catch{}
+ propertyPoints=Array.isArray(data?.points)?data.points:[];
+ propertyLogs=Array.isArray(data?.logs)?data.logs:[];
+ savedProperties=Array.isArray(data?.properties)?data.properties:[];
+ propertyNames=[...new Set([...savedProperties.map(property=>typeof property==='string'?property:property?.name),
+  ...propertyPoints.map(p=>p?.site),...propertyLogs.map(p=>p?.site)].filter(name=>typeof name==='string'&&name.trim()&&name!=='All'))].sort();
+ while(propertySelect.options.length>1)propertySelect.remove(1);
+ for(const name of propertyNames)propertySelect.add(new Option(name,name));
+ if(propertyNames.includes(selected))propertySelect.value=selected;
+ else{activeProperty='';propertyLayer.clearLayers()}
+ propertyStatus.textContent=isolatedPreview?'Saved properties are disabled in this isolated preview.':
+  propertyNames.length?'Choose a saved property.':'No saved properties on this device.';
+}
+function propertyBoundary(name){
+ const saved=savedProperties.find(property=>property?.name===name)?.boundary;
+ const geometry=saved?.type==='Feature'?saved.geometry:saved;
+ const polygons=geometry?.type==='Polygon'?[geometry.coordinates]:
+  geometry?.type==='MultiPolygon'?geometry.coordinates:[];
+ if(!Array.isArray(polygons)||!polygons.length||!polygons.every(p=>Array.isArray(p)&&p.length&&p.every(r=>
+  Array.isArray(r)&&r.length>=4&&r.every(c=>Array.isArray(c)&&Number.isFinite(c[0])&&Number.isFinite(c[1])&&validPropertyPoint(c[1],c[0]))&&
+  r[0][0]===r.at(-1)[0]&&r[0][1]===r.at(-1)[1])))return null;
+ return geometry;
+}
+function renderSavedProperty(fit){
+ propertyLayer.clearLayers();
+ const name=propertySelect.value;
+ if(!name){
+  propertyStatus.textContent=propertyNames.length?'No property selected.':'No saved properties on this device.';
+  return false;
+ }
+ const points=propertyPoints.filter(p=>p?.site===name&&validPropertyPoint(p.lat,p.lon??p.lng));
+ const extent=L.latLngBounds();
+ for(const p of points){
+  const position=[Number(p.lat),Number(p.lon??p.lng)];
+  extent.extend(position);
+  L.marker(position,{icon:pinIcon('#327bd1'),bubblingMouseEvents:false,zIndexOffset:500})
+   .bindPopup(guidePopup(String(p.name||'Saved waypoint')+' · '+String(p.category||'Waypoint'),position))
+   .addTo(propertyLayer);
+ }
+ const geometry=propertyBoundary(name);
+ if(geometry){
+  const outline=L.geoJSON(geometry,{interactive:false,style:{color:'#327bd1',weight:3,fillOpacity:.08,className:'saved-property-boundary'}});
+  outline.addTo(propertyLayer);
+  extent.extend(outline.getBounds());
+ }
+ let journalUsed=false;
+ if(!extent.isValid()){
+  for(const entry of propertyLogs){
+   if(entry?.site!==name||!validPropertyPoint(entry.lat,entry.lon??entry.lng))continue;
+   extent.extend([Number(entry.lat),Number(entry.lon??entry.lng)]);
+   journalUsed=true;
+  }
+ }
+ propertyStatus.textContent=name+' · '+points.length+' saved waypoints. '+(geometry?'Saved boundary shown.':
+  journalUsed?'Centered using saved journal locations. No saved boundary.':
+  extent.isValid()?'No saved boundary.':'No saved location or boundary to show on the map.');
+ if(fit&&extent.isValid()){
+  gps.cancelOpening();
+  gps.suspend();
+  map.fitBounds(extent,{padding:[45,45],maxZoom:16,animate:false});
+ }
+ return extent.isValid();
+}
 propertySelect.disabled=isolatedPreview;
-propertyStatus.textContent=isolatedPreview?'Saved waypoints are disabled in this isolated preview.':propertyNames.length?'Choose a saved property to show its waypoints.':'No saved properties on this device. Open Saved data to restore or create properties.';
-propertySelect.onchange=()=>{if(btn.disabled)return;propertyLayer.clearLayers();const name=propertySelect.value;if(!name){propertyStatus.textContent='Explore anywhere.';return}const pts=propertyPoints.filter(p=>p?.site===name&&p.lat!=null&&(p.lon??p.lng)!=null&&Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon??p.lng))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lon??p.lng))<=180);for(const p of pts){const label=document.createElement('span');label.textContent=String(p.name||p.category||'Saved waypoint')+' · '+String(p.category||'Waypoint');L.marker([Number(p.lat),Number(p.lon??p.lng)],{icon:pinIcon('#327bd1'),bubblingMouseEvents:false,zIndexOffset:500}).bindPopup(guidePopup(label.textContent,[Number(p.lat),Number(p.lon??p.lng)]),{autoPan:true}).on('click',function(e){if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);this.openPopup()}).addTo(propertyLayer)}if(pts.length)map.fitBounds(L.latLngBounds(pts.map(p=>[Number(p.lat),Number(p.lon??p.lng)])),{padding:[45,45],maxZoom:16});propertyStatus.textContent=name+' · '+pts.length+' saved waypoints. Property boundaries are not defined.';cancelDrawing();huntRing=null;huntOutline.setLatLngs([]);document.getElementById('drawArea').textContent='Draw hunt boundary';document.getElementById('clearArea').hidden=true;startPoint=null;document.getElementById('clearStart').hidden=true;if(startMarker){map.removeLayer(startMarker);startMarker=null}if(map.hasLayer(selection))map.removeLayer(selection);areaChosen=false;settingStart=false;locked=false;markers.clearLayers();boundary.clearLayers();resetList();clearProfile();habitatStatus.textContent='';accessStatus.textContent='Set parking for this scouting session.';document.getElementById('selected').textContent='Tap a scouting location. Starting point is optional.'};
+refreshSavedProperties();
+window.addEventListener('storage',event=>{
+ if(event.key==='pahuntscout1'&&!isolatedPreview){
+  refreshSavedProperties();
+  if(propertySelect.value)renderSavedProperty(false);
+ }
+});
+propertySelect.onchange=()=>{
+ if(btn.disabled||scoutRetired)return;
+ const displayed=renderSavedProperty(true);
+ if(scoutRetired||!displayed)return;
+ cancelDrawing();huntRing=null;huntOutline.setLatLngs([]);document.getElementById('drawArea').textContent='Draw hunt boundary';document.getElementById('clearArea').hidden=true;startPoint=null;document.getElementById('clearStart').hidden=true;if(startMarker){map.removeLayer(startMarker);startMarker=null}if(map.hasLayer(selection))map.removeLayer(selection);areaChosen=false;settingStart=false;locked=false;markers.clearLayers();boundary.clearLayers();resetList();clearProfile();habitatStatus.textContent='';accessStatus.textContent='Set parking for this scouting session.';document.getElementById('selected').textContent='Tap a scouting location. Starting point is optional.'};
+if(scoutRetired){
+ const picker=document.getElementById('propertyPicker');
+ const open=document.getElementById('selectPropertyOpen');
+ const screen='selectPropertyScreen';
+ document.getElementById(screen).addEventListener('close',()=>{propertySelect.value=activeProperty});
+ picker.append(document.getElementById('propertySlot'),propertyStatus);
+ open.hidden=false;
+ open.onclick=()=>{
+  refreshSavedProperties();
+  keystoneFieldLayout.openScreen(screen);
+  if(propertySelect.value)renderSavedProperty(false);
+ };
+ document.getElementById('showSelectedProperty').onclick=()=>{
+  activeProperty=propertySelect.value;
+  if(renderSavedProperty(true))keystoneFieldLayout.backScreen();
+ };
+ document.getElementById('clearSelectedProperty').onclick=()=>{
+  propertySelect.value=activeProperty='';
+  renderSavedProperty(false);
+  keystoneFieldLayout.backScreen();
+ };
+}
 
 // Same map instance for exploration and scouting.
 let exploreMode=false,explorePoint=null;const exploreMarker=L.marker(map.getCenter(),{icon:pinIcon('#e88d20'),bubblingMouseEvents:false}).bindTooltip(scoutRetired?'Selected location':'Selected scouting area');
@@ -1905,7 +2062,8 @@ offline=keystoneOffline.initialize({map,L,gps,refreshLayerControls:()=>{layersCo
   return {bbox,spacing,n,samples:Float32Array.from(grid.flat())};
  },
 });
-keystoneTestRecords.initialize();
+if(!productionMap)keystoneTestRecords.initialize();
+else if('serviceWorker' in navigator)navigator.serviceWorker.register('preview-offline-worker.js').catch(()=>{});
 function initializeSettings(){
  const get=id=>document.getElementById(id);
  const key='keystone-field-settings:'+new URL('./',location.href).pathname;
@@ -2010,13 +2168,24 @@ landModePicker.onchange=()=>{
 };
 document.getElementById('savedSummary').textContent=propertyStatus.textContent;
 initializeSettings();
+if(productionMap&&window.parent!==window){
+ const accountSettings=document.getElementById('accountSettingsOpen');
+ accountSettings.hidden=false;
+ accountSettings.onclick=()=>keystoneFieldLayout.exitScreens(()=>window.parent.openFieldRecords('settings'));
+}
 keystoneFieldLayout.initialize(map);
-keystoneDeerForecast.initialize({getPoint:()=>fieldPoint,gps,valid:inScoutingRegion});
+keystoneDeerForecast.initialize({getPoint:()=>fieldPoint,getMapCenter:()=>map.getCenter(),gps,valid:inScoutingRegion,
+ openMeteo:document.documentElement.hasAttribute('data-isolated-preview')?readOpenMeteo:null,condition});
 keystoneFieldLayout.initializeMobile({
  map,L,gps,layersMenu,
  isExploring:()=>exploreMode,
  getDrawing:()=>drawing,
  getFieldPoint:()=>fieldPoint,
+ saveFieldMark:productionMap?(name,point)=>{
+  if(window.parent===window||typeof window.parent.saveFieldMark!=='function')throw Error('Open the main app to save a waypoint.');
+  window.parent.saveFieldMark(name,point,activeProperty);
+ }:null,
+ openFieldRecords:productionMap?screen=>window.parent.openFieldRecords?.(screen):null,
  guidePopup,
  getScoutStatus:()=>({hasArea:areaChosen,hasStart:Boolean(startPoint),hasResults:Boolean(activeScan)}),
 });
